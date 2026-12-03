@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Native Caches
+.gradle/
+.kotlin/
+.cxx/
+build/
+**/android/build/
+**/android/app/build/
+**/android/.gradle/
+**/android/.kotlin/
+**/android/.cxx/
+**/ios/build/
+**/ios/Pods/
+
+# Expo / Metro / Web build outputs
+.expo/
+dist/
+web-build/
+*.jsbundle
+*.hbc
+
+# Android binaries & local config
+*.apk
+*.aab
+*.ap_
+local.properties
+
+# Archives & Crash Logs
+*.zip
+*.tar.gz
+*.log
+hs_err_pid*
+replay_pid*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

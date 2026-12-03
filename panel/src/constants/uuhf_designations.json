@@ -1,0 +1,518 @@
+[
+  {
+    "id": "1",
+    "name": "Vice-Chancellor"
+  },
+  {
+    "id": "2",
+    "name": "Director Extension"
+  },
+  {
+    "id": "3",
+    "name": "Director Research"
+  },
+  {
+    "id": "4",
+    "name": "Registrar"
+  },
+  {
+    "id": "5",
+    "name": "Dean"
+  },
+  {
+    "id": "6",
+    "name": "Professor"
+  },
+  {
+    "id": "7",
+    "name": "Associate Professor"
+  },
+  {
+    "id": "8",
+    "name": "Associate Professor/Senior Research Officer"
+  },
+  {
+    "id": "9",
+    "name": "Accountant"
+  },
+  {
+    "id": "10",
+    "name": "Accounts Clerk"
+  },
+  {
+    "id": "11",
+    "name": "Accounts Officer"
+  },
+  {
+    "id": "12",
+    "name": "Additional Director"
+  },
+  {
+    "id": "13",
+    "name": "Additional Director Research"
+  },
+  {
+    "id": "14",
+    "name": "Administration Officer"
+  },
+  {
+    "id": "15",
+    "name": "Agricultural Labour"
+  },
+  {
+    "id": "16",
+    "name": "Architect Assistant"
+  },
+  {
+    "id": "17",
+    "name": "Assistant Accountant"
+  },
+  {
+    "id": "18",
+    "name": "Assistant Accountant cum Store Keeper"
+  },
+  {
+    "id": "19",
+    "name": "Assistant Dean Student Welfare"
+  },
+  {
+    "id": "20",
+    "name": "Assistant Director (Farm)"
+  },
+  {
+    "id": "21",
+    "name": "Assistant Director Construction and Plant"
+  },
+  {
+    "id": "22",
+    "name": "Assistant Engineer Mechanical"
+  },
+  {
+    "id": "23",
+    "name": "Assistant Librarian"
+  },
+  {
+    "id": "24",
+    "name": "Assistant Professor"
+  },
+  {
+    "id": "25",
+    "name": "Assistant Registrar"
+  },
+  {
+    "id": "26",
+    "name": "Assistant Security Officer"
+  },
+  {
+    "id": "27",
+    "name": "Aya"
+  },
+  {
+    "id": "28",
+    "name": "Care Taker"
+  },
+  {
+    "id": "29",
+    "name": "Carpenter"
+  },
+  {
+    "id": "30",
+    "name": "Cartographer"
+  },
+  {
+    "id": "31",
+    "name": "Cleaner"
+  },
+  {
+    "id": "32",
+    "name": "Cleaner/Ward Boy"
+  },
+  {
+    "id": "33",
+    "name": "Comptroller"
+  },
+  {
+    "id": "34",
+    "name": "Computer Programmer"
+  },
+  {
+    "id": "35",
+    "name": "Cook"
+  },
+  {
+    "id": "36",
+    "name": "Deputy Director Construction and Plant"
+  },
+  {
+    "id": "37",
+    "name": "Deputy Finance Controller"
+  },
+  {
+    "id": "38",
+    "name": "Driver"
+  },
+  {
+    "id": "39",
+    "name": "Dy. Comptroller"
+  },
+  {
+    "id": "40",
+    "name": "Electrician"
+  },
+  {
+    "id": "41",
+    "name": "Farm Superintendent"
+  },
+  {
+    "id": "42",
+    "name": "Farm Supervisor"
+  },
+  {
+    "id": "43",
+    "name": "Field Assistant"
+  },
+  {
+    "id": "44",
+    "name": "Field Technician"
+  },
+  {
+    "id": "45",
+    "name": "Fitter"
+  },
+  {
+    "id": "46",
+    "name": "Foreman Mechanic"
+  },
+  {
+    "id": "47",
+    "name": "Gardener"
+  },
+  {
+    "id": "48",
+    "name": "Guest Faculty"
+  },
+  {
+    "id": "49",
+    "name": "Gunman (ESM)"
+  },
+  {
+    "id": "50",
+    "name": "Gwala"
+  },
+  {
+    "id": "51",
+    "name": "Head Master"
+  },
+  {
+    "id": "52",
+    "name": "Helper (Civil)"
+  },
+  {
+    "id": "53",
+    "name": "Helper/Cleaner"
+  },
+  {
+    "id": "54",
+    "name": "JE (Civil)"
+  },
+  {
+    "id": "55",
+    "name": "JE (Electrical)"
+  },
+  {
+    "id": "56",
+    "name": "Joint Director"
+  },
+  {
+    "id": "57",
+    "name": "Junior Assistant"
+  },
+  {
+    "id": "58",
+    "name": "Junior Engineer"
+  },
+  {
+    "id": "59",
+    "name": "Junior Engineer Mechanical"
+  },
+  {
+    "id": "60",
+    "name": "Junior Mechanic"
+  },
+  {
+    "id": "61",
+    "name": "Junior Research Fellow"
+  },
+  {
+    "id": "62",
+    "name": "Junior Stenographer"
+  },
+  {
+    "id": "63",
+    "name": "Lab Analyst"
+  },
+  {
+    "id": "64",
+    "name": "Lab Assistant"
+  },
+  {
+    "id": "65",
+    "name": "Lab Attendant"
+  },
+  {
+    "id": "66",
+    "name": "Laboratory/Field/Animal/Dark Room Attendant"
+  },
+  {
+    "id": "67",
+    "name": "Library Assistant"
+  },
+  {
+    "id": "68",
+    "name": "Lineman Telephone"
+  },
+  {
+    "id": "69",
+    "name": "Lipik"
+  },
+  {
+    "id": "70",
+    "name": "Luhar"
+  },
+  {
+    "id": "71",
+    "name": "Mail Massenger"
+  },
+  {
+    "id": "72",
+    "name": "Masson"
+  },
+  {
+    "id": "73",
+    "name": "Mechanic"
+  },
+  {
+    "id": "74",
+    "name": "Mechanic/Junior Engineer"
+  },
+  {
+    "id": "75",
+    "name": "Medical Officer"
+  },
+  {
+    "id": "76",
+    "name": "Metrological Assistant"
+  },
+  {
+    "id": "77",
+    "name": "Nursing Assistant"
+  },
+  {
+    "id": "78",
+    "name": "Office Assistant"
+  },
+  {
+    "id": "79",
+    "name": "Office Attendant"
+  },
+  {
+    "id": "80",
+    "name": "Personal Assistant"
+  },
+  {
+    "id": "81",
+    "name": "Pharmacist"
+  },
+  {
+    "id": "82",
+    "name": "Photographer"
+  },
+  {
+    "id": "83",
+    "name": "Physical Teacher/ Instructor"
+  },
+  {
+    "id": "84",
+    "name": "Plumber"
+  },
+  {
+    "id": "85",
+    "name": "Project Operator"
+  },
+  {
+    "id": "86",
+    "name": "Public Relations Officer"
+  },
+  {
+    "id": "87",
+    "name": "S.R.A/R.A"
+  },
+  {
+    "id": "88",
+    "name": "Security Guard (ESM)"
+  },
+  {
+    "id": "89",
+    "name": "Senior Assistant"
+  },
+  {
+    "id": "90",
+    "name": "Senior Research Fellow"
+  },
+  {
+    "id": "91",
+    "name": "Senior Storekeeper"
+  },
+  {
+    "id": "92",
+    "name": "Staff Nurse"
+  },
+  {
+    "id": "93",
+    "name": "Stenographer"
+  },
+  {
+    "id": "94",
+    "name": "Stock Man"
+  },
+  {
+    "id": "95",
+    "name": "Storekeeper"
+  },
+  {
+    "id": "96",
+    "name": "Subject Matter Specialist"
+  },
+  {
+    "id": "97",
+    "name": "Superwiser"
+  },
+  {
+    "id": "98",
+    "name": "Sweeper"
+  },
+  {
+    "id": "99",
+    "name": "Teacher"
+  },
+  {
+    "id": "100",
+    "name": "Teaching Personnel"
+  },
+  {
+    "id": "101",
+    "name": "Technical Assistant"
+  },
+  {
+    "id": "102",
+    "name": "Technical Assistant Laboratory"
+  },
+  {
+    "id": "103",
+    "name": "Technical Officer Computer"
+  },
+  {
+    "id": "104",
+    "name": "Tracer"
+  },
+  {
+    "id": "105",
+    "name": "Tractor Operator"
+  },
+  {
+    "id": "106",
+    "name": "Truck Driver"
+  },
+  {
+    "id": "107",
+    "name": "Ward Boy"
+  },
+  {
+    "id": "108",
+    "name": "Wire Man"
+  },
+  {
+    "id": "114",
+    "name": "Mali"
+  },
+  {
+    "id": "115",
+    "name": "Finance Advisor"
+  },
+  {
+    "id": "116",
+    "name": "Chaukidar"
+  },
+  {
+    "id": "117",
+    "name": "Sharmik"
+  },
+  {
+    "id": "118",
+    "name": "Security Supervisor"
+  },
+  {
+    "id": "119",
+    "name": "SMS (Horticulture)"
+  },
+  {
+    "id": "120",
+    "name": "SMS (Home Science)"
+  },
+  {
+    "id": "121",
+    "name": "SMS (Palnt Protection)"
+  },
+  {
+    "id": "122",
+    "name": "SMS (Agronomy)"
+  },
+  {
+    "id": "123",
+    "name": "SMS (Soil Science)"
+  },
+  {
+    "id": "124",
+    "name": "Junior Research Officer"
+  },
+  {
+    "id": "125",
+    "name": "Line Man"
+  },
+  {
+    "id": "126",
+    "name": "Helper"
+  },
+  {
+    "id": "127",
+    "name": "Guest House Assistant"
+  },
+  {
+    "id": "128",
+    "name": "Black Smith"
+  },
+  {
+    "id": "129",
+    "name": "Pump Operator"
+  },
+  {
+    "id": "130",
+    "name": "Assistant Director Electrical"
+  },
+  {
+    "id": "131",
+    "name": "Assistant Director Civil"
+  },
+  {
+    "id": "132",
+    "name": "Anudeshak Fittter"
+  },
+  {
+    "id": "133",
+    "name": "Ploughman"
+  },
+  {
+    "id": "134",
+    "name": "Personal Security Officer"
+  }
+]

@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+
+class Payslip extends Model
+{
+	protected $guarded = [];
+
+	// protected $casts = [
+	// 	'allowances' => 'array',
+	// 	'commissions' => 'array',
+	// 	'overtimes' => 'array',
+	// 	'loans' => 'array',
+	// 	'deductions' => 'array',
+	// 	'other_payments' => 'array',
+	// ];
+
+	protected $fillable = [
+		'employee_id',
+		'payslip_key',
+		'payslip_number',
+		'college_id',
+		'payment_type',
+		'basic_salary',
+		'allowances',
+		'commissions',
+		'deductions',
+		'other_payments',
+		'month_year',
+		'net_salary',
+		'status',
+		'hours_worked',
+		'pension_type',
+		'pension_amount',
+		'company_id',
+		'nps10',
+		'nps14',
+		'gpf',
+		'total_college_donation',
+		'special_allowence',
+		'special_deduction',
+		'special_donation',
+		'recovery',
+		'recovery_salary',
+		'salary_type',
+		''
+	];
+
+	public function employee()
+	{
+		return $this->belongsTo('App\Models\Employee', 'employee_id', 'id');
+	}
+	public function designation()
+	{
+		return $this->belongsTo(Designation::class, 'designation_id'); // adjust foreign key if different
+	}
+
+
+	public function salary_basics()
+	{
+		return $this->hasMany(SalaryBasic::class, 'employee_id');  // Adjust to your schema
+	}
+
+	public function salary_allowances()
+	{
+		return $this->hasMany(SalaryAllowance::class, 'employee_id');  // Adjust to your schema
+	}
+}
