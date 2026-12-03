@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, router } from 'expo-router';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import PaginationBar from '../../components/PaginationBar';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
@@ -451,9 +452,17 @@ const generateRecordDocumentHtml = (item, type) => {
 
 export default function ServiceRecordsScreen() {
   const params = useLocalSearchParams();
-  const initialTab = params.tab === 'warnings' ? 'warnings' : 'terminations';
+  const isEmployee = authService.getUser()?.role_id === 2;
+  const initialTab =
+    params.tab === 'warnings'
+      ? 'warnings'
+      : params.tab === 'terminations'
+      ? 'terminations'
+      : params.tab === 'resignations' || isEmployee
+      ? 'resignations'
+      : 'terminations';
 
-  // activeTab: 'terminations' (Screenshot 1) | 'warnings' (Page 2)
+  // activeTab: 'resignations' | 'terminations' | 'warnings'
   const [activeTab, setActiveTab] = useState(initialTab);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -467,6 +476,16 @@ export default function ServiceRecordsScreen() {
   const [termPageSize, setTermPageSize] = useState(10);
   const [warnPage, setWarnPage] = useState(1);
   const [warnPageSize, setWarnPageSize] = useState(10);
+  const [resigPage, setResigPage] = useState(1);
+  const [resigPageSize, setResigPageSize] = useState(10);
+  const [resignations, setResignations] = useState([]);
+  const [addResigModal, setAddResigModal] = useState(false);
+  const [resigForm, setResigForm] = useState({
+    resignation_date: '',
+    notice_date: '',
+    description: '',
+    file: null,
+  });
 
   // Datasets (Terminations matching Screenshot 1 Dr. John Cena & Database dump)
   const [terminations, setTerminations] = useState([
@@ -639,6 +658,46 @@ export default function ServiceRecordsScreen() {
     }
   };
 
+  const handlePickResigFile = async () => {
+    try {
+      const res = await DocumentPicker.getDocumentAsync({
+        type: ['application/pdf', 'image/*', 'application/msword'],
+        copyToCacheDirectory: true,
+      });
+      if (!res.canceled && res.assets && res.assets.length > 0) {
+        setResigForm((p) => ({ ...p, file: res.assets[0].name }));
+      }
+    } catch (e) {
+      // ignore cancel
+    }
+  };
+
+  const handleSaveResignation = async () => {
+    if (!resigForm.resignation_date.trim()) {
+      Alert.alert('Validation', 'Please enter Resignation Date (YYYY-MM-DD)');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await enterpriseModulesService.addResignation({
+        resignation_date: resigForm.resignation_date.trim(),
+        notice_date: resigForm.notice_date.trim() || null,
+        description: resigForm.description.trim() || null,
+        uploaded_file: resigForm.file || null,
+      });
+      if (res?.success !== false) {
+        setAddResigModal(false);
+        setResigForm({ resignation_date: '', notice_date: '', description: '', file: null });
+        showToast('Resignation submitted successfully');
+        loadData(true);
+      } else {
+        Alert.alert('Error', res?.message || 'Failed to submit resignation');
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
@@ -649,18 +708,22 @@ export default function ServiceRecordsScreen() {
     else setLoading(true);
 
     try {
-      const [termRes, warnRes] = await Promise.all([
+      const [resigRes, termRes, warnRes] = await Promise.all([
+        enterpriseModulesService.getResignations(manual),
         enterpriseModulesService.getTerminations(manual),
         enterpriseModulesService.getWarnings(manual),
       ]);
 
+      if (Array.isArray(resigRes.data)) {
+        setResignations(resigRes.data);
+      }
       if (termRes.data && termRes.data.length > 0) {
         setTerminations(termRes.data);
       }
       if (warnRes.data && warnRes.data.length > 0) {
         setWarnings(warnRes.data);
       }
-      setIsLive(termRes.isLive || warnRes.isLive);
+      setIsLive(resigRes.isLive || termRes.isLive || warnRes.isLive);
     } catch (e) {
       // fallback in place
     } finally {
@@ -1017,8 +1080,33 @@ export default function ServiceRecordsScreen() {
         </View>
       </View>
 
-      {/* SUB-TABS SWITCHER (Terminations vs Warnings Matching Web Sidebar) */}
+      {/* SUB-TABS SWITCHER (Resignations, Terminations, Warnings Matching Web Sidebar) */}
       <View style={styles.subTabsContainer}>
+        {/* Tab 0: Resignations */}
+        <TouchableOpacity
+          style={[styles.subTabPill, activeTab === 'resignations' && styles.subTabPillActiveTerm]}
+          onPress={() => {
+            setActiveTab('resignations');
+            setSearch('');
+          }}
+          activeOpacity={0.8}
+        >
+          <Ionicons
+            name="exit-outline"
+            size={15}
+            color={activeTab === 'resignations' ? '#FFFFFF' : '#64748B'}
+          />
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: '700',
+              color: activeTab === 'resignations' ? '#FFFFFF' : '#64748B',
+            }}
+          >
+            Resignations
+          </Text>
+        </TouchableOpacity>
+
         {/* Tab 1: Terminations (Matching Screenshot) */}
         <TouchableOpacity
           style={[styles.subTabPill, activeTab === 'terminations' && styles.subTabPillActiveTerm]}
@@ -1095,21 +1183,155 @@ export default function ServiceRecordsScreen() {
           showsVerticalScrollIndicator={false}
         >
           {/* =========================================================================
+              TAB 0: RESIGNATIONS (EXACTLY MATCHING EMPLOYEE WEB PORTAL SCREENSHOT)
+              ========================================================================= */}
+          {activeTab === 'resignations' ? (
+            <View style={{ gap: 14 }}>
+              <View style={styles.actionBarRow}>
+                <TouchableOpacity
+                  style={styles.addTermBtn}
+                  activeOpacity={0.85}
+                  onPress={() => setAddResigModal(true)}
+                >
+                  <Ionicons name="add" size={18} color="#FFFFFF" />
+                  <Text style={styles.addTermBtnText}>+ Add Resignation</Text>
+                </TouchableOpacity>
+              </View>
+
+              <View style={styles.toolbarCard}>
+                <View style={styles.toolbarLeft}>
+                  <TouchableOpacity
+                    style={styles.perPagePill}
+                    onPress={() => setResigPageSize((prev) => (prev === 10 ? 25 : prev === 25 ? 50 : 10))}
+                  >
+                    <Text style={styles.perPageText}>{resigPageSize}</Text>
+                    <Ionicons name="chevron-down" size={13} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <Text style={styles.perPageLabel}>records per page</Text>
+                </View>
+
+                <View style={styles.toolbarRight}>
+                  <View style={styles.searchBox}>
+                    <Ionicons name="search" size={15} color="#94A3B8" />
+                    <TextInput
+                      style={styles.searchInput}
+                      placeholder="Search..."
+                      placeholderTextColor="#94A3B8"
+                      value={search}
+                      onChangeText={(t) => {
+                        setSearch(t);
+                        setResigPage(1);
+                      }}
+                    />
+                  </View>
+                  <TouchableOpacity
+                    style={[styles.exportCircleBtn, { backgroundColor: '#EF4444' }]}
+                    onPress={() => showToast('PDF export ready')}
+                  >
+                    <Ionicons name="document-text-outline" size={15} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.exportCircleBtn, { backgroundColor: '#10B981' }]}
+                    onPress={() => showToast('CSV export ready')}
+                  >
+                    <Ionicons name="grid-outline" size={15} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.exportCircleBtn, { backgroundColor: '#0284C7' }]}
+                    onPress={() => showToast('Print preview ready')}
+                  >
+                    <Ionicons name="print-outline" size={15} color="#FFFFFF" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {(() => {
+                const q = search.toLowerCase();
+                const filteredResig = resignations.filter(
+                  (r) =>
+                    !q ||
+                    (r.employee_name || '').toLowerCase().includes(q) ||
+                    (r.college_name || '').toLowerCase().includes(q) ||
+                    (r.department || '').toLowerCase().includes(q) ||
+                    (r.status || '').toLowerCase().includes(q)
+                );
+                const startIdx = (resigPage - 1) * resigPageSize;
+                const pagedResig = filteredResig.slice(startIdx, startIdx + resigPageSize);
+
+                if (pagedResig.length === 0) {
+                  return (
+                    <View style={styles.emptyCard}>
+                      <Ionicons name="document-text-outline" size={32} color="#94A3B8" />
+                      <Text style={styles.emptyCardText}>No Resignation records found</Text>
+                    </View>
+                  );
+                }
+
+                return (
+                  <>
+                    {pagedResig.map((item, idx) => (
+                      <View key={item.id || idx} style={styles.recordCard}>
+                        <View style={{ backgroundColor: '#6366F1', paddingHorizontal: 12, paddingVertical: 8, borderTopLeftRadius: 10, borderTopRightRadius: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: -14, marginTop: -14, marginBottom: 10 }}>
+                          <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>
+                            #{startIdx + idx + 1} • {item.employee_name || 'Employee'}
+                          </Text>
+                          <View style={{ backgroundColor: item.status === 'Approved' ? '#DCFCE7' : item.status === 'Rejected' ? '#FEE2E2' : '#FEF3C7', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 }}>
+                            <Text style={{ fontSize: 10, fontWeight: '700', color: item.status === 'Approved' ? '#15803D' : item.status === 'Rejected' ? '#DC2626' : '#D97706' }}>
+                              {item.status || 'Pending'}
+                            </Text>
+                          </View>
+                        </View>
+                        <Text style={styles.recordMetaText}>{item.college_name || 'VCSG UUHF'}</Text>
+                        <Text style={styles.recordMetaText}>Department: {item.department || '—'}</Text>
+                        <View style={styles.recordDatesRow}>
+                          <Text style={styles.recordDateText}>Resignation Date: {item.resignation_date || '—'}</Text>
+                          <Text style={styles.recordDateText}>Notice Date: {item.notice_date || '—'}</Text>
+                        </View>
+                        {item.uploaded_file ? (
+                          <Text style={{ fontSize: 11, color: '#0284C7', marginTop: 4, fontWeight: '600' }}>
+                            File: {item.uploaded_file}
+                          </Text>
+                        ) : null}
+                        {item.description ? (
+                          <Text style={styles.warnDescText}>{item.description}</Text>
+                        ) : null}
+                      </View>
+                    ))}
+                    <PaginationBar
+                      currentPage={resigPage}
+                      totalPages={Math.max(1, Math.ceil(filteredResig.length / resigPageSize))}
+                      totalRecords={filteredResig.length}
+                      pageSize={resigPageSize}
+                      onPageChange={(p) => setResigPage(p)}
+                      onPageSizeChange={(s) => {
+                        setResigPageSize(s);
+                        setResigPage(1);
+                      }}
+                    />
+                  </>
+                );
+              })()}
+            </View>
+          ) : null}
+
+          {/* =========================================================================
               TAB 1: TERMINATIONS (EXACTLY MATCHING USER SCREENSHOT)
               ========================================================================= */}
           {activeTab === 'terminations' && (
             <View style={{ gap: 14 }}>
-              {/* Top Action Bar: "+ Add Termination" Button (Matching Screenshot) */}
-              <View style={styles.actionBarRow}>
-                <TouchableOpacity
-                  style={styles.addTermBtn}
-                  onPress={() => setAddTermModal(true)}
-                  activeOpacity={0.85}
-                >
-                  <Ionicons name="add" size={18} color="#FFFFFF" />
-                  <Text style={styles.addTermBtnText}>+ Add Termination</Text>
-                </TouchableOpacity>
-              </View>
+              {/* Top Action Bar: "+ Add Termination" Button (Admin only, hidden for Employee) */}
+              {!isEmployee && (
+                <View style={styles.actionBarRow}>
+                  <TouchableOpacity
+                    style={styles.addTermBtn}
+                    onPress={() => setAddTermModal(true)}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="add" size={18} color="#FFFFFF" />
+                    <Text style={styles.addTermBtnText}>+ Add Termination</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
 
               {/* Toolbar: Records Per Page + Search Box + Export Icons (Matching Screenshot) */}
               <View style={styles.toolbarCard}>
@@ -1284,17 +1506,19 @@ export default function ServiceRecordsScreen() {
               ========================================================================= */}
           {activeTab === 'warnings' && (
             <View style={{ gap: 14 }}>
-              {/* Top Action Bar: "+ Add Warning" Button */}
-              <View style={styles.actionBarRow}>
-                <TouchableOpacity
-                  style={styles.addWarnBtn}
-                  onPress={() => setAddWarnModal(true)}
-                  activeOpacity={0.85}
-                >
-                  <Ionicons name="add" size={18} color="#FFFFFF" />
-                  <Text style={styles.addTermBtnText}>+ Add Warning</Text>
-                </TouchableOpacity>
-              </View>
+              {/* Top Action Bar: "+ Add Warning" Button (Admin only, hidden for Employee) */}
+              {!isEmployee && (
+                <View style={styles.actionBarRow}>
+                  <TouchableOpacity
+                    style={styles.addWarnBtn}
+                    onPress={() => setAddWarnModal(true)}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="add" size={18} color="#FFFFFF" />
+                    <Text style={styles.addTermBtnText}>+ Add Warning</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
 
               {/* Toolbar */}
               <View style={styles.toolbarCard}>
@@ -1503,6 +1727,80 @@ export default function ServiceRecordsScreen() {
           <View style={{ height: 40 }} />
         </ScrollView>
       )}
+
+      {/* =========================================================================
+          MODAL 0: ADD RESIGNATION MODAL (EMPLOYEE PORTAL)
+          ========================================================================= */}
+      <Modal
+        visible={addResigModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setAddResigModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalHeaderTitle}>Add Resignation</Text>
+              <TouchableOpacity onPress={() => setAddResigModal(false)}>
+                <Ionicons name="close" size={22} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
+            <ScrollView style={styles.modalBody} contentContainerStyle={{ gap: 12 }}>
+              <Text style={styles.inputLabel}>Resignation Date (YYYY-MM-DD) *</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="e.g. 2026-12-15"
+                placeholderTextColor="#94A3B8"
+                value={resigForm.resignation_date}
+                onChangeText={(v) => setResigForm((p) => ({ ...p, resignation_date: v }))}
+              />
+
+              <Text style={styles.inputLabel}>Notice Date (YYYY-MM-DD)</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="e.g. 2026-12-03"
+                placeholderTextColor="#94A3B8"
+                value={resigForm.notice_date}
+                onChangeText={(v) => setResigForm((p) => ({ ...p, notice_date: v }))}
+              />
+
+              <Text style={styles.inputLabel}>Description / Reason</Text>
+              <TextInput
+                style={[styles.textInput, { height: 80, textAlignVertical: 'top' }]}
+                placeholder="Enter resignation reason..."
+                placeholderTextColor="#94A3B8"
+                multiline
+                value={resigForm.description}
+                onChangeText={(v) => setResigForm((p) => ({ ...p, description: v }))}
+              />
+
+              <TouchableOpacity style={styles.filePickerBtn} onPress={handlePickResigFile}>
+                <Ionicons name="attach-outline" size={18} color="#4F46E5" />
+                <Text style={styles.filePickerText}>
+                  {resigForm.file ? resigForm.file : 'Choose Resignation Letter (Optional)'}
+                </Text>
+              </TouchableOpacity>
+            </ScrollView>
+            <View style={styles.modalFooter}>
+              <TouchableOpacity
+                style={styles.modalCancelBtn}
+                onPress={() => setAddResigModal(false)}
+              >
+                <Text style={styles.modalCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalSaveBtn}
+                onPress={handleSaveResignation}
+                disabled={submitting}
+              >
+                <Text style={styles.modalSaveText}>
+                  {submitting ? 'Submitting...' : 'Submit'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
       {/* =========================================================================
           MODAL 1: ADD TERMINATION MODAL (EXACT 1:1 MATCH TO USER SCREENSHOT)
@@ -3120,5 +3418,157 @@ const styles = StyleSheet.create({
   gridItem: {
     minWidth: '45%',
     flex: 1,
+  },
+  toolbarLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  perPagePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#7C3AED',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 16,
+  },
+  perPageText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  perPageLabel: {
+    fontSize: 12,
+    color: '#334155',
+    fontWeight: '500',
+  },
+  toolbarRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 8,
+  },
+  exportCircleBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tableToolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+    gap: 10,
+  },
+  searchBox: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    height: 40,
+    gap: 8,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 13,
+    color: '#0F172A',
+  },
+  emptyCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    padding: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  emptyCardText: {
+    fontSize: 13,
+    color: '#64748B',
+    fontWeight: '500',
+  },
+  recordCardTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  recordEmpName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#0F172A',
+    flex: 1,
+  },
+  recordMetaText: {
+    fontSize: 12,
+    color: '#475569',
+    marginBottom: 2,
+  },
+  recordDatesRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 6,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
+  },
+  recordDateText: {
+    fontSize: 12,
+    color: '#334155',
+    fontWeight: '600',
+  },
+  modalBody: {
+    padding: 16,
+    maxHeight: 420,
+  },
+  inputLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#1E293B',
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 13,
+    color: '#0F172A',
+    backgroundColor: '#FFFFFF',
+  },
+  filePickerBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: '#6366F1',
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: '#EEF2FF',
+  },
+  filePickerText: {
+    fontSize: 13,
+    color: '#4F46E5',
+    fontWeight: '600',
+    flex: 1,
+  },
+  modalCancelText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#475569',
+  },
+  modalSaveText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
 });

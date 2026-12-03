@@ -320,6 +320,18 @@ Route::prefix('v1')->group(function () {
     Route::post('notices', [EstablishmentModuleApiController::class, 'storeNotice']);
     Route::delete('notices/{id}', [EstablishmentModuleApiController::class, 'destroyNotice']);
     Route::post('notices/{id}/delete', [EstablishmentModuleApiController::class, 'destroyNotice']);
+
+    // Indent Book
+    Route::get('indent-books', [EstablishmentModuleApiController::class, 'getIndentBooks']);
+    Route::post('indent-books', [EstablishmentModuleApiController::class, 'storeIndentBook']);
+
+    // Employee Grievance (Accused & Victim)
+    Route::get('grievance/accused', [EstablishmentModuleApiController::class, 'getGrievanceAccused']);
+    Route::post('grievance/accused', [EstablishmentModuleApiController::class, 'storeGrievanceAccused']);
+    Route::post('grievance/accused/{id}/delete', [EstablishmentModuleApiController::class, 'destroyGrievanceAccused']);
+    Route::get('grievance/victim', [EstablishmentModuleApiController::class, 'getGrievanceVictim']);
+    Route::post('grievance/victim', [EstablishmentModuleApiController::class, 'storeGrievanceVictim']);
+    Route::post('grievance/victim/{id}/delete', [EstablishmentModuleApiController::class, 'destroyGrievanceVictim']);
     Route::prefix('authority')->group(function () {
         Route::get('meta', [AuthorityApiController::class, 'getAuthorityMeta']);
         Route::get('award-authority', [AuthorityApiController::class, 'getAwardAuthority']);
@@ -414,7 +426,12 @@ Route::prefix('v1')->group(function () {
     Route::get('service-records', [EstablishmentModuleApiController::class, 'getServiceRecords']);
     Route::post('service-records', [EstablishmentModuleApiController::class, 'storeServiceRecord']);
 
-    // Service Records / Core HR (Terminations & Warnings)
+    // Service Records / Core HR (Resignations, Terminations & Warnings)
+    Route::get('core-hr/resignations', [EstablishmentModuleApiController::class, 'getResignations']);
+    Route::post('core-hr/resignations', [EstablishmentModuleApiController::class, 'storeResignation']);
+    Route::delete('core-hr/resignations/{id}', [EstablishmentModuleApiController::class, 'destroyResignation']);
+    Route::post('core-hr/resignations/{id}/delete', [EstablishmentModuleApiController::class, 'destroyResignation']);
+
     Route::get('core-hr/terminations', [EstablishmentModuleApiController::class, 'getTerminations']);
     Route::post('core-hr/terminations', [EstablishmentModuleApiController::class, 'storeTermination']);
     Route::delete('core-hr/terminations/{id}', [EstablishmentModuleApiController::class, 'destroyTermination']);

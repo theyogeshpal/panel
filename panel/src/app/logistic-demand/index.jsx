@@ -342,7 +342,7 @@ export default function LogisticDemandScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Main Card Container */}
-        <View style={styles.cardContainer}>
+        <View>
           {/* Top Banner: Purple header with icon + "+ Add Logistic Demand" green button */}
           <View style={styles.bannerHeader}>
             <View style={styles.bannerLeft}>

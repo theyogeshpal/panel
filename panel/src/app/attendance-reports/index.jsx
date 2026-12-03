@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import { exportListToCSV } from '../../utils/csvGenerator';
 import PaginationBar from '../../components/PaginationBar';
 
@@ -81,6 +82,8 @@ const LEAVE_SYMBOLS = [
 ];
 
 export default function AttendanceReportsScreen() {
+  const currentUser = authService.getUser();
+  const isEmployee = currentUser?.role_id === 2;
   const [activeTab, setActiveTab] = useState('daily');
   const [toast, setToast] = useState(null);
 
@@ -588,6 +591,7 @@ export default function AttendanceReportsScreen() {
 
             {/* Filter Form Card */}
             <View style={styles.filterCard}>
+              {!isEmployee && (
               <View style={styles.formRow}>
                 <View style={styles.formCol}>
                   <Text style={styles.formLabel}>Institute/College/University *</Text>
@@ -653,6 +657,7 @@ export default function AttendanceReportsScreen() {
                 </View>
               </View>
 
+              )}
               {/* Row 2: Dates */}
               <View style={styles.formRow}>
                 <View style={styles.formCol}>

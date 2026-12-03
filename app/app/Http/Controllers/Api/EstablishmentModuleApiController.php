@@ -356,6 +356,277 @@ class EstablishmentModuleApiController extends Controller
     }
 
     // ==========================================
+    // EMPLOYEE GRIEVANCE (ACCUSED & VICTIM)
+    // ==========================================
+    public function getGrievanceAccused(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $query = DB::table('acp_amcp_complains');
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('employee_id', $user->id);
+            }
+            $rows = $query->orderByDesc('id')->limit(200)->get();
+            return response()->json(['success' => true, 'status' => 'success', 'data' => $rows]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => true, 'status' => 'success', 'data' => []]);
+        }
+    }
+
+    public function storeGrievanceAccused(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $id = DB::table('acp_amcp_complains')->insertGetId([
+                'employee_id' => $user ? $user->id : $request->input('employee_id'),
+                'charge_sheet_date' => $request->input('charge_sheet_date'),
+                'decision_date' => $request->input('decision_date'),
+                'punishment' => $request->input('punishment'),
+                'other_details' => $request->input('other_details'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            return response()->json(['success' => true, 'status' => 'success', 'message' => 'Saved successfully', 'data' => ['id' => $id]]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroyGrievanceAccused($id): JsonResponse
+    {
+        try {
+            DB::table('acp_amcp_complains')->where('id', $id)->delete();
+            return response()->json(['success' => true, 'status' => 'success', 'message' => 'Deleted']);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getGrievanceVictim(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $query = DB::table('employee_grievances');
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('user_id', $user->id);
+            }
+            $rows = $query->orderByDesc('id')->limit(200)->get();
+            return response()->json(['success' => true, 'status' => 'success', 'data' => $rows]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => true, 'status' => 'success', 'data' => []]);
+        }
+    }
+
+    public function storeGrievanceVictim(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $id = DB::table('employee_grievances')->insertGetId([
+                'user_id' => $user ? $user->id : $request->input('user_id'),
+                'college_name' => $request->input('college_name'),
+                'department' => $request->input('department'),
+                'employee_name' => $request->input('employee_name'),
+                'designation' => $request->input('designation'),
+                'gender' => $request->input('gender'),
+                'grievance_date' => $request->input('grievance_date'),
+                'grievance_name' => $request->input('grievance_name'),
+                'grievance_locality' => $request->input('grievance_locality'),
+                'grievance_address' => $request->input('grievance_address'),
+                'details' => $request->input('details'),
+                'pending_court' => $request->input('pending_court', 'No'),
+                'pending_commission' => $request->input('pending_commission', 'No'),
+                'document' => $request->input('document'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            return response()->json(['success' => true, 'status' => 'success', 'message' => 'Grievance saved successfully', 'data' => ['id' => $id]]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroyGrievanceVictim($id): JsonResponse
+    {
+        try {
+            DB::table('employee_grievances')->where('id', $id)->delete();
+            return response()->json(['success' => true, 'status' => 'success', 'message' => 'Deleted']);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    // ==========================================
+    // INDENT BOOK
+    // ==========================================
+    public function getIndentBooks(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $status = $request->query('status');
+            $query = DB::table('indent_books as ib')
+                ->leftJoin('stores as s', 'ib.store_id', '=', 's.id')
+                ->select(
+                    'ib.id',
+                    'ib.store_id',
+                    's.store_name',
+                    'ib.book_no',
+                    'ib.date',
+                    'ib.approved_date',
+                    'ib.rejected_date',
+                    'ib.reason',
+                    'ib.status'
+                );
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('ib.user_id', $user->id);
+            }
+            if ($status) {
+                $query->where('ib.status', $status);
+            }
+
+            $rows = $query->orderByDesc('ib.id')->limit(200)->get()->map(function ($row) {
+                return [
+                    'id' => $row->id,
+                    'store_name' => $row->store_name ?: 'Main Store',
+                    'book_no' => $row->book_no ?: ('IB-' . $row->id),
+                    'date' => $row->date ?: '—',
+                    'approved_date' => $row->approved_date ?: '—',
+                    'rejected_date' => $row->rejected_date ?: '—',
+                    'reason' => $row->reason ?: '',
+                    'status' => $row->status ?: 'Pending',
+                ];
+            });
+
+            return response()->json(['success' => true, 'status' => 'success', 'data' => $rows]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => true, 'status' => 'success', 'data' => []]);
+        }
+    }
+
+    public function storeIndentBook(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $id = DB::table('indent_books')->insertGetId([
+                'store_id' => $request->input('store_id', 1),
+                'book_no' => $request->input('book_no', 'IB-' . rand(1000, 9999)),
+                'date' => $request->input('date', date('Y-m-d')),
+                'user_id' => $user ? $user->id : $request->input('user_id'),
+                'status' => 'Pending',
+                'reason' => $request->input('reason'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'status' => 'success',
+                'message' => 'Indent book created successfully',
+                'data' => ['id' => $id],
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    // ==========================================
+    // SERVICE RECORDS: RESIGNATIONS
+    // ==========================================
+    public function getResignations(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $query = DB::table('resignations as r')
+                ->leftJoin('employees as e', 'r.employee_id', '=', 'e.id')
+                ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
+                ->leftJoin('companies as c', 'r.college_id', '=', 'c.id')
+                ->leftJoin('departments as d', 'r.department_id', '=', 'd.id')
+                ->select(
+                    'r.id',
+                    DB::raw("TRIM(CONCAT(COALESCE(np.prefix_name, ''), ' ', COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) as employee_name"),
+                    'c.company_name as college_name',
+                    'd.department_name as department',
+                    'r.resignation_date',
+                    'r.notice_date',
+                    'r.file as uploaded_file',
+                    'r.description',
+                    'r.status',
+                    'r.hod_status',
+                    'r.dean_status'
+                );
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('r.employee_id', $user->id);
+            }
+
+            $rows = $query->orderByDesc('r.id')->limit(200)->get()->map(function ($row) {
+                $statusLabel = 'Pending';
+                if ((int) ($row->status ?? 0) === 1) {
+                    $statusLabel = 'Approved';
+                } elseif ((int) ($row->status ?? 0) === 2) {
+                    $statusLabel = 'Rejected';
+                }
+                return [
+                    'id' => $row->id,
+                    'employee_name' => $row->employee_name ?: 'Employee',
+                    'college_name' => $row->college_name ?: 'VCSG UUHF',
+                    'department' => $row->department ?: '—',
+                    'resignation_date' => $row->resignation_date,
+                    'notice_date' => $row->notice_date,
+                    'uploaded_file' => $row->uploaded_file,
+                    'description' => $row->description,
+                    'status' => $statusLabel,
+                ];
+            });
+
+            return response()->json(['success' => true, 'status' => 'success', 'data' => $rows]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => true, 'status' => 'success', 'data' => []]);
+        }
+    }
+
+    public function storeResignation(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $employeeId = $user ? $user->id : $request->input('employee_id');
+            $emp = $employeeId ? DB::table('employees')->where('id', $employeeId)->first() : null;
+
+            $id = DB::table('resignations')->insertGetId([
+                'employee_id' => $employeeId,
+                'college_id' => $emp->company_id ?? $request->input('college_id'),
+                'department_id' => $emp->department_id ?? $request->input('department_id'),
+                'resignation_date' => $request->input('resignation_date', date('Y-m-d')),
+                'notice_date' => $request->input('notice_date'),
+                'description' => $request->input('description'),
+                'file' => $request->input('uploaded_file'),
+                'status' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'status' => 'success',
+                'message' => 'Resignation submitted successfully',
+                'data' => ['id' => $id],
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroyResignation($id): JsonResponse
+    {
+        try {
+            DB::table('resignations')->where('id', $id)->delete();
+            return response()->json(['success' => true, 'status' => 'success', 'message' => 'Resignation deleted']);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    // ==========================================
     // SERVICE RECORDS: TERMINATIONS
     // ==========================================
     public function getTerminations(Request $request): JsonResponse

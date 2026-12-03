@@ -19,6 +19,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import { exportListToCSV } from '../../utils/csvGenerator';
 import PaginationBar from '../../components/PaginationBar';
 
@@ -63,6 +64,7 @@ const EMPLOYEES_OPTIONS = [
 ];
 
 export default function NoticeCircularScreen() {
+  const isEmployee = authService.getUser()?.role_id === 2;
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -345,18 +347,20 @@ export default function NoticeCircularScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Main Card Container */}
-        <View style={styles.cardContainer}>
-          {/* Top Action Bar: + Add Notice Circular & Filter button */}
+        <View style={{ gap: 4 }}>
+          {/* Top Action Bar: + Add Notice Circular (Admin only) & Filter button */}
           <View style={styles.topActionsRow}>
             {/* + Add Notice Circular button */}
-            <TouchableOpacity
-              style={styles.addNoticeBtn}
-              activeOpacity={0.85}
-              onPress={() => setAddModalVisible(true)}
-            >
-              <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 4 }} />
-              <Text style={styles.addNoticeBtnText}>Add Notice Circular</Text>
-            </TouchableOpacity>
+            {!isEmployee && (
+              <TouchableOpacity
+                style={styles.addNoticeBtn}
+                activeOpacity={0.85}
+                onPress={() => setAddModalVisible(true)}
+              >
+                <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 4 }} />
+                <Text style={styles.addNoticeBtnText}>Add Notice Circular</Text>
+              </TouchableOpacity>
+            )}
 
             {/* Filter Toggle Button */}
             <TouchableOpacity

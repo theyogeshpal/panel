@@ -7,6 +7,7 @@ import {
   TextInput,
   TouchableOpacity,
   Platform,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,22 +17,28 @@ import { SIDEBAR_MODULES } from '../../constants/mockData';
 import { navigateToPortalModule } from '../../utils/moduleNavigation';
 import { authService } from '../../services/authService';
 
-const EMPLOYEE_ALLOWED_MODULE_IDS = new Set([
+const EMPLOYEE_SIDEBAR_ORDER = [
   'employee',
   'noc-management',
   'organization',
   'leave-approval',
   'leave-reports',
-  'cas-iqac-report',
+  'cas-iqac',
   'service-records',
   'seniority',
   'notice-circular',
   'payroll',
-  'payroll-report',
   'logistic-demand',
+  'indent-book',
+  'employee-grievance',
   'attendance-reports',
+  'payroll-report',
+  'cas-iqac-report',
+  'increment-approved',
   'probation',
-]);
+];
+
+const EMPLOYEE_ALLOWED_MODULE_IDS = new Set(EMPLOYEE_SIDEBAR_ORDER);
 
 export default function ModulesScreen() {
   const [search, setSearch] = useState('');
@@ -63,8 +70,16 @@ export default function ModulesScreen() {
       router.push('/my-noc');
       return;
     }
-    if (isEmployee && item.id === 'cas-iqac-report') {
+    if (isEmployee && item.id === 'cas-iqac') {
       router.push('/cas-iqac');
+      return;
+    }
+    if (isEmployee && item.id === 'payroll') {
+      router.push({ pathname: '/payroll', params: { tab: 'history' } });
+      return;
+    }
+    if (isEmployee && item.id === 'increment-approved') {
+      Alert.alert(item.title, `${item.title} screen is coming soon.`);
       return;
     }
     const hasSub = item.subItems && item.subItems.length > 0;
@@ -79,17 +94,27 @@ export default function ModulesScreen() {
     navigateToPortalModule(parentId, subId);
   };
 
+  const EMPLOYEE_EXTRA_MODULES = {
+    'cas-iqac': { id: 'cas-iqac', title: 'CAS/IQAC', icon: 'trending-up-outline', subItems: [] },
+    'indent-book': { id: 'indent-book', title: 'Indent Book', icon: 'book-outline', subItems: [] },
+    'employee-grievance': { id: 'employee-grievance', title: 'Employee Grievance', icon: 'chatbox-ellipses-outline', subItems: [] },
+    'increment-approved': { id: 'increment-approved', title: 'Increment Approved', icon: 'trending-up-outline', subItems: [] },
+  };
+
   const roleModules = isEmployee
-    ? SIDEBAR_MODULES.filter((m) => EMPLOYEE_ALLOWED_MODULE_IDS.has(m.id)).map((m) => {
-        if (m.id === 'employee') {
-          return { ...m, title: 'Employee (University Directory)', subItems: [] };
+    ? EMPLOYEE_SIDEBAR_ORDER.map((id) => {
+        const base = SIDEBAR_MODULES.find((m) => m.id === id) || EMPLOYEE_EXTRA_MODULES[id];
+        if (!base) return null;
+        if (id === 'employee') {
+          return { ...base, title: 'Employee', subItems: [] };
         }
-        if (m.id === 'noc-management') {
-          return { ...m, title: 'My NOC Applications', subItems: [] };
+        if (id === 'noc-management') {
+          return { ...base, title: 'My NOC Applications', subItems: [] };
         }
-        if (m.id === 'organization') {
+        if (id === 'organization') {
           return {
-            ...m,
+            ...base,
+            title: 'Organization',
             subItems: [
               { id: 'org-additional-charge', title: 'Additional Charge Type' },
               { id: 'org-announcement', title: 'Announcement' },
@@ -99,17 +124,52 @@ export default function ModulesScreen() {
             ],
           };
         }
-        if (m.id === 'leave-approval') {
-          return { ...m, title: 'Manage Leaves', subItems: [] };
+        if (id === 'leave-approval') {
+          return { ...base, title: 'Manage Leaves', subItems: [] };
         }
-        if (m.id === 'leave-reports') {
-          return { ...m, title: 'Leave History', subItems: [] };
+        if (id === 'leave-reports') {
+          return { ...base, title: 'Leave History', subItems: [] };
         }
-        if (m.id === 'cas-iqac-report') {
-          return { ...m, title: 'CAS/IQAC', subItems: [] };
+        if (id === 'service-records') {
+          return {
+            ...base,
+            title: 'Service Records',
+            subItems: [
+              { id: 'resignations', title: 'Resignations' },
+              { id: 'terminations', title: 'Terminations' },
+              { id: 'warnings', title: 'Warnings' },
+            ],
+          };
         }
-        return m;
-      })
+        if (id === 'cas-iqac-report') {
+          return { ...base, title: 'CAS/IQAC Report', subItems: [] };
+        }
+        if (id === 'payroll') {
+          return { ...base, title: 'Payroll', subItems: [] };
+        }
+        if (id === 'indent-book') {
+          return {
+            ...base,
+            title: 'Indent Book',
+            subItems: [
+              { id: 'indent-approved', title: 'Approved List' },
+              { id: 'indent-pending', title: 'Pending/Create' },
+              { id: 'indent-rejected', title: 'Rejected List' },
+            ],
+          };
+        }
+        if (id === 'employee-grievance') {
+          return {
+            ...base,
+            title: 'Employee Grievance',
+            subItems: [
+              { id: 'grievance-accused', title: 'Accused' },
+              { id: 'grievance-victim', title: 'Victim' },
+            ],
+          };
+        }
+        return base;
+      }).filter(Boolean)
     : SIDEBAR_MODULES;
 
   const filtered = roleModules.filter((m) => {

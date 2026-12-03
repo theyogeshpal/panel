@@ -1634,6 +1634,34 @@ export const enterpriseModulesService = {
   reviewCharacterCertificate: (id, payload) =>
     postWithFallback(`/character-certificates/${id}/review`, payload, 'Character certificate reviewed'),
 
+  getResignations: (refresh = false) =>
+    fetchWithFallback('/core-hr/resignations', [], { forceRefresh: refresh }),
+  addResignation: (payload) =>
+    postWithFallback('/core-hr/resignations', payload, 'Resignation submitted successfully'),
+  deleteResignation: (id) =>
+    postWithFallback(`/core-hr/resignations/${id}/delete`, {}, 'Resignation deleted'),
+
+  getIndentBooks: (status = '', refresh = false) => {
+    const endpoint = status ? `/indent-books?status=${encodeURIComponent(status)}` : '/indent-books';
+    return fetchWithFallback(endpoint, [], { forceRefresh: refresh });
+  },
+  createIndentBook: (payload) =>
+    postWithFallback('/indent-books', payload, 'Indent book created successfully'),
+
+  getGrievanceAccused: (refresh = false) =>
+    fetchWithFallback('/grievance/accused', [], { forceRefresh: refresh }),
+  saveGrievanceAccused: (payload) =>
+    postWithFallback('/grievance/accused', payload, 'Complaint record saved'),
+  deleteGrievanceAccused: (id) =>
+    postWithFallback(`/grievance/accused/${id}/delete`, {}, 'Record deleted'),
+
+  getGrievanceVictim: (refresh = false) =>
+    fetchWithFallback('/grievance/victim', [], { forceRefresh: refresh }),
+  saveGrievanceVictim: (payload) =>
+    postWithFallback('/grievance/victim', payload, 'Grievance submitted successfully'),
+  deleteGrievanceVictim: (id) =>
+    postWithFallback(`/grievance/victim/${id}/delete`, {}, 'Grievance deleted'),
+
   getTerminations: (refresh = false) =>
     fetchWithFallback('/core-hr/terminations', SEED_DATA.terminations, { forceRefresh: refresh }),
   addTermination: (payload) =>

@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import { exportListToCSV } from '../../utils/csvGenerator';
 import PaginationBar from '../../components/PaginationBar';
 import PayslipCertificateView from '../../components/PayslipCertificateView';
@@ -174,8 +175,14 @@ const SAMPLE_SALARY_ROWS = [
 
 export default function PayrollSuiteScreen() {
   const params = useLocalSearchParams();
-  const validTabs = ['generate', 'generate-emp', 'close', 'submit', 'history'];
-  const initialTab = validTabs.includes(params.tab) ? params.tab : 'generate';
+  const isEmployee = authService.getUser()?.role_id === 2;
+  const visibleTabs = isEmployee
+    ? PAYROLL_TABS.filter((t) => t.id === 'history')
+    : PAYROLL_TABS;
+  const validTabs = isEmployee
+    ? ['history']
+    : ['generate', 'generate-emp', 'close', 'submit', 'history'];
+  const initialTab = validTabs.includes(params.tab) ? params.tab : isEmployee ? 'history' : 'generate';
 
   const [activeTab, setActiveTab] = useState(initialTab);
   const [loading, setLoading] = useState(false);
@@ -443,10 +450,11 @@ export default function PayrollSuiteScreen() {
         </View>
       )}
 
-      {/* Top 5 Sub-Module Navigation Pills */}
-      <View style={styles.tabBarScrollWrap}>
+      {/* Top Sub-Module Navigation Pills (Hidden when only 1 tab for Employee) */}
+      {visibleTabs.length > 1 && (
+        <View style={styles.tabBarScrollWrap}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabBarContent}>
-          {PAYROLL_TABS.map((tab) => {
+          {visibleTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <TouchableOpacity
@@ -473,6 +481,7 @@ export default function PayrollSuiteScreen() {
           })}
         </ScrollView>
       </View>
+      )}
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* ============================================================== */}
@@ -619,7 +628,7 @@ export default function PayrollSuiteScreen() {
             </View>
 
             {/* Bottom Section Card: Payslip Table */}
-            <View style={[styles.cardContainer, { marginTop: 20 }]}>
+            <View style={{ marginTop: 16 }}>
               {/* Navy Blue Table Title */}
               <View style={styles.navyTableHeader}>
                 <Text style={styles.navyTableHeaderText}>
@@ -836,41 +845,45 @@ export default function PayrollSuiteScreen() {
               </View>
 
               <View style={styles.cardBody}>
-                {/* Row 1: Institute Dropdown & Employee Dropdown & Select Month From */}
+                {/* Row 1: Institute & Employee (Admin only) + Select Month From */}
                 <View style={styles.filterRow}>
-                  <View style={styles.inputCol}>
-                    <Text style={styles.fieldLabel}>Institute/College/University</Text>
-                    <TouchableOpacity
-                      style={styles.purpleDropdownBtn}
-                      activeOpacity={0.8}
-                      onPress={() => {
-                        setPickerSearch('');
-                        setPickerModal({ visible: true, type: 'colleges', title: 'Institute/College/University' });
-                      }}
-                    >
-                      <Text style={styles.purpleDropdownText} numberOfLines={1}>
-                        {selectedCollege}
-                      </Text>
-                      <Ionicons name="chevron-down" size={15} color="#FFFFFF" />
-                    </TouchableOpacity>
-                  </View>
+                  {!isEmployee && (
+                    <>
+                      <View style={styles.inputCol}>
+                        <Text style={styles.fieldLabel}>Institute/College/University</Text>
+                        <TouchableOpacity
+                          style={styles.purpleDropdownBtn}
+                          activeOpacity={0.8}
+                          onPress={() => {
+                            setPickerSearch('');
+                            setPickerModal({ visible: true, type: 'colleges', title: 'Institute/College/University' });
+                          }}
+                        >
+                          <Text style={styles.purpleDropdownText} numberOfLines={1}>
+                            {selectedCollege}
+                          </Text>
+                          <Ionicons name="chevron-down" size={15} color="#FFFFFF" />
+                        </TouchableOpacity>
+                      </View>
 
-                  <View style={styles.inputCol}>
-                    <Text style={styles.fieldLabel}>Employee</Text>
-                    <TouchableOpacity
-                      style={styles.purpleDropdownBtn}
-                      activeOpacity={0.8}
-                      onPress={() => {
-                        setPickerSearch('');
-                        setPickerModal({ visible: true, type: 'employee', title: 'Select Employee' });
-                      }}
-                    >
-                      <Text style={styles.purpleDropdownText} numberOfLines={1}>
-                        {selectedEmployee}
-                      </Text>
-                      <Ionicons name="chevron-down" size={15} color="#FFFFFF" />
-                    </TouchableOpacity>
-                  </View>
+                      <View style={styles.inputCol}>
+                        <Text style={styles.fieldLabel}>Employee</Text>
+                        <TouchableOpacity
+                          style={styles.purpleDropdownBtn}
+                          activeOpacity={0.8}
+                          onPress={() => {
+                            setPickerSearch('');
+                            setPickerModal({ visible: true, type: 'employee', title: 'Select Employee' });
+                          }}
+                        >
+                          <Text style={styles.purpleDropdownText} numberOfLines={1}>
+                            {selectedEmployee}
+                          </Text>
+                          <Ionicons name="chevron-down" size={15} color="#FFFFFF" />
+                        </TouchableOpacity>
+                      </View>
+                    </>
+                  )}
 
                   <View style={styles.inputCol}>
                     <Text style={styles.fieldLabel}>Select Month From</Text>
@@ -883,10 +896,7 @@ export default function PayrollSuiteScreen() {
                       <Ionicons name="calendar-outline" size={16} color="#64748B" />
                     </View>
                   </View>
-                </View>
 
-                {/* Row 2: Select Month To & Search Button */}
-                <View style={styles.filterRow}>
                   <View style={styles.inputCol}>
                     <Text style={styles.fieldLabel}>Select Month To</Text>
                     <View style={styles.dateInputWrap}>
@@ -898,23 +908,24 @@ export default function PayrollSuiteScreen() {
                       <Ionicons name="calendar-outline" size={16} color="#64748B" />
                     </View>
                   </View>
+                </View>
 
-                  <View style={[styles.inputCol, { justifyContent: 'flex-end', marginBottom: 12 }]}>
-                    <TouchableOpacity
-                      style={styles.historySearchBtn}
-                      activeOpacity={0.85}
-                      onPress={loadPaymentHistory}
-                    >
-                      <Ionicons name="search" size={15} color="#FFFFFF" style={{ marginRight: 6 }} />
-                      <Text style={styles.historySearchBtnText}>Search</Text>
-                    </TouchableOpacity>
-                  </View>
+                {/* Row 2: Search Button (Full visibility, never clipped) */}
+                <View style={{ marginTop: 10, flexDirection: 'row' }}>
+                  <TouchableOpacity
+                    style={[styles.historySearchBtn, { paddingHorizontal: 20 }]}
+                    activeOpacity={0.85}
+                    onPress={loadPaymentHistory}
+                  >
+                    <Ionicons name="search" size={15} color="#FFFFFF" style={{ marginRight: 6 }} />
+                    <Text style={styles.historySearchBtnText}>Search</Text>
+                  </TouchableOpacity>
                 </View>
               </View>
             </View>
 
             {/* Bottom Card: Payslip History Table */}
-            <View style={[styles.cardContainer, { marginTop: 20 }]}>
+            <View style={{ marginTop: 16 }}>
               {/* Controls bar: records per page & export buttons */}
               <View style={styles.historyTableControlsRow}>
                 <View style={styles.recordsPerPageWrap}>

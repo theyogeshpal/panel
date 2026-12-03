@@ -235,8 +235,27 @@ export function navigateToPortalModule(moduleId, subId) {
     return true;
   }
 
-  if (moduleId === 'service-records' || subId === 'service-terminations' || subId === 'service-warnings') {
-    const tab = subId === 'service-warnings' ? 'warnings' : 'terminations';
+  if (moduleId === 'employee-grievance' || subId === 'grievance-accused' || subId === 'grievance-victim') {
+    const tab = subId === 'grievance-victim' ? 'victim' : 'accused';
+    router.push({ pathname: '/employee-grievance', params: { tab } });
+    return true;
+  }
+
+  if (moduleId === 'indent-book' || subId === 'indent-approved' || subId === 'indent-pending' || subId === 'indent-rejected') {
+    let tab = 'approved';
+    if (subId === 'indent-pending') tab = 'pending';
+    else if (subId === 'indent-rejected') tab = 'rejected';
+    router.push({ pathname: '/indent-book', params: { tab } });
+    return true;
+  }
+
+  if (moduleId === 'service-records' || subId === 'service-resignations' || subId === 'resignations' || subId === 'service-terminations' || subId === 'terminations' || subId === 'service-warnings' || subId === 'warnings') {
+    let tab = 'terminations';
+    if (subId === 'resignations' || subId === 'service-resignations') {
+      tab = 'resignations';
+    } else if (subId === 'warnings' || subId === 'service-warnings') {
+      tab = 'warnings';
+    }
     router.push({ pathname: '/service-records', params: { tab } });
     return true;
   }

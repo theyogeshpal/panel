@@ -164,24 +164,39 @@ export default function EmployeeCasIqacScreen() {
           return (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>Documents</Text>
-              <Text style={styles.cardSub}>Official & Uploaded Employee Documents</Text>
-              {renderDocPicker()}
-              <TouchableOpacity style={styles.saveBtn} onPress={() => handleSave([])}>
-                <Text style={styles.saveBtnText}>Upload Document</Text>
-              </TouchableOpacity>
+              <Text style={styles.cardSub}>View official & uploaded employee documents (Read-Only)</Text>
+              {records.length === 0 ? (
+                <Text style={styles.emptyText}>No Documents records found.</Text>
+              ) : (
+                records.map((r, idx) => (
+                  <View key={r.id || idx} style={styles.recordRow}>
+                    <Text style={styles.recordTitle}>{r.document_type || r.title || 'Document'}</Text>
+                    <Text style={styles.recordSub}>
+                      {[r.document_number ? `No: ${r.document_number}` : null, r.expired_date ? `Exp: ${r.expired_date}` : null]
+                        .filter(Boolean)
+                        .join(' • ') || r.description || '—'}
+                    </Text>
+                  </View>
+                ))
+              )}
             </View>
           );
         }
         if (activeSubTab === 'Qualification') {
           return (
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>Qualification Documents</Text>
-              <TextInput style={styles.input} placeholder="Degree / Examination Passed *" value={form.title || ''} onChangeText={(v) => setForm({ ...form, title: v })} />
-              <TextInput style={styles.input} placeholder="Board / University *" value={form.remarks || ''} onChangeText={(v) => setForm({ ...form, remarks: v })} />
-              {renderDocPicker()}
-              <TouchableOpacity style={styles.saveBtn} onPress={() => handleSave(['title'])}>
-                <Text style={styles.saveBtnText}>Save Qualification</Text>
-              </TouchableOpacity>
+              <Text style={styles.cardTitle}>Qualification</Text>
+              <Text style={styles.cardSub}>View employee qualification records (Read-Only)</Text>
+              {records.length === 0 ? (
+                <Text style={styles.emptyText}>No Qualification records found.</Text>
+              ) : (
+                records.map((r, idx) => (
+                  <View key={r.id || idx} style={styles.recordRow}>
+                    <Text style={styles.recordTitle}>{r.school_university || r.title || 'Qualification'}</Text>
+                    <Text style={styles.recordSub}>{r.education_level || r.remarks || '—'}</Text>
+                  </View>
+                ))
+              )}
             </View>
           );
         }
@@ -189,11 +204,21 @@ export default function EmployeeCasIqacScreen() {
           return (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>Nominee / Family Details</Text>
-              <TextInput style={styles.input} placeholder="Nominee Name *" value={form.title || ''} onChangeText={(v) => setForm({ ...form, title: v })} />
-              <TextInput style={styles.input} placeholder="Relation & Share (%) *" value={form.remarks || ''} onChangeText={(v) => setForm({ ...form, remarks: v })} />
-              <TouchableOpacity style={styles.saveBtn} onPress={() => handleSave(['title'])}>
-                <Text style={styles.saveBtnText}>Save Nominee</Text>
-              </TouchableOpacity>
+              <Text style={styles.cardSub}>View nominee and family details (Read-Only)</Text>
+              {records.length === 0 ? (
+                <Text style={styles.emptyText}>No nominee records found.</Text>
+              ) : (
+                records.map((r, idx) => (
+                  <View key={r.id || idx} style={styles.recordRow}>
+                    <Text style={styles.recordTitle}>{r.nominee_name || r.title || 'Nominee'}</Text>
+                    <Text style={styles.recordSub}>
+                      {[r.relation, r.share_percentage ? `Share: ${r.share_percentage}%` : null]
+                        .filter(Boolean)
+                        .join(' • ') || r.remarks || '—'}
+                    </Text>
+                  </View>
+                ))
+              )}
             </View>
           );
         }

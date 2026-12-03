@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import { exportListToCSV } from '../../utils/csvGenerator';
 import PaginationBar from '../../components/PaginationBar';
 import { AWARD_AUTH_EXACT } from '../../constants/award_auth_exact';
@@ -79,9 +80,16 @@ const UNIQUE_DESIGNATIONS = [
 ];
 
 export default function SeniorityScreen() {
+  const currentUser = authService.getUser();
+  const isEmployee = currentUser?.role_id === 2;
+
   // Filters
-  const [selectedCategory, setSelectedCategory] = useState('Select Employee Category...');
-  const [selectedDesignation, setSelectedDesignation] = useState('Select Designation...');
+  const [selectedCategory, setSelectedCategory] = useState(
+    isEmployee ? currentUser?.employee_category || currentUser?.category || 'Teaching' : 'Select Employee Category...'
+  );
+  const [selectedDesignation, setSelectedDesignation] = useState(
+    isEmployee ? currentUser?.designation || currentUser?.designation_name || 'Tracer' : 'Select Designation...'
+  );
 
   // Modal Pickers
   const [catModalVisible, setCatModalVisible] = useState(false);
@@ -331,49 +339,65 @@ export default function SeniorityScreen() {
               {/* Employee Category */}
               <View style={styles.inputCol}>
                 <Text style={styles.fieldLabel}>Employee Category</Text>
-                <TouchableOpacity
-                  style={styles.dropdownBtn}
-                  activeOpacity={0.8}
-                  onPress={() => {
-                    setCatSearch('');
-                    setCatModalVisible(true);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.dropdownText,
-                      selectedCategory === 'Select Employee Category...' && styles.dropdownPlaceholder,
-                    ]}
-                    numberOfLines={1}
+                {isEmployee ? (
+                  <View style={{ borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: '#F8FAFC' }}>
+                    <Text style={{ fontSize: 13, color: '#334155', fontWeight: '500' }} numberOfLines={1}>
+                      {selectedCategory}
+                    </Text>
+                  </View>
+                ) : (
+                  <TouchableOpacity
+                    style={styles.dropdownBtn}
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      setCatSearch('');
+                      setCatModalVisible(true);
+                    }}
                   >
-                    {selectedCategory}
-                  </Text>
-                  <Ionicons name="chevron-down" size={16} color="#FFFFFF" />
-                </TouchableOpacity>
+                    <Text
+                      style={[
+                        styles.dropdownText,
+                        selectedCategory === 'Select Employee Category...' && styles.dropdownPlaceholder,
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {selectedCategory}
+                    </Text>
+                    <Ionicons name="chevron-down" size={16} color="#FFFFFF" />
+                  </TouchableOpacity>
+                )}
               </View>
 
               {/* Designation */}
               <View style={styles.inputCol}>
                 <Text style={styles.fieldLabel}>Designation</Text>
-                <TouchableOpacity
-                  style={styles.dropdownBtn}
-                  activeOpacity={0.8}
-                  onPress={() => {
-                    setDesSearch('');
-                    setDesModalVisible(true);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.dropdownText,
-                      selectedDesignation === 'Select Designation...' && styles.dropdownPlaceholder,
-                    ]}
-                    numberOfLines={1}
+                {isEmployee ? (
+                  <View style={{ borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: '#F8FAFC' }}>
+                    <Text style={{ fontSize: 13, color: '#334155', fontWeight: '500' }} numberOfLines={1}>
+                      {selectedDesignation}
+                    </Text>
+                  </View>
+                ) : (
+                  <TouchableOpacity
+                    style={styles.dropdownBtn}
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      setDesSearch('');
+                      setDesModalVisible(true);
+                    }}
                   >
-                    {selectedDesignation}
-                  </Text>
-                  <Ionicons name="chevron-down" size={16} color="#FFFFFF" />
-                </TouchableOpacity>
+                    <Text
+                      style={[
+                        styles.dropdownText,
+                        selectedDesignation === 'Select Designation...' && styles.dropdownPlaceholder,
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {selectedDesignation}
+                    </Text>
+                    <Ionicons name="chevron-down" size={16} color="#FFFFFF" />
+                  </TouchableOpacity>
+                )}
               </View>
             </View>
 
