@@ -235,6 +235,11 @@ export function navigateToPortalModule(moduleId, subId) {
     return true;
   }
 
+  if (moduleId === 'increment-approved') {
+    router.push('/increment-approved');
+    return true;
+  }
+
   if (moduleId === 'employee-grievance' || subId === 'grievance-accused' || subId === 'grievance-victim') {
     const tab = subId === 'grievance-victim' ? 'victim' : 'accused';
     router.push({ pathname: '/employee-grievance', params: { tab } });

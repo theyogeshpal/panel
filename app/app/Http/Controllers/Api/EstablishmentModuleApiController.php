@@ -356,6 +356,48 @@ class EstablishmentModuleApiController extends Controller
     }
 
     // ==========================================
+    // INCREMENT APPROVED
+    // ==========================================
+    public function getIncrementApproved(Request $request): JsonResponse
+    {
+        try {
+            $user = auth()->user();
+            $query = DB::table('employees as e')
+                ->leftJoin('companies as c', 'e.company_id', '=', 'c.id')
+                ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
+                ->select(
+                    'e.id',
+                    DB::raw("TRIM(CONCAT(COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) as employee_name"),
+                    'c.company_name as college_name',
+                    'd.department_name as department',
+                    'des.designation_name as designation',
+                    'e.date_of_joining'
+                );
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $rows = $query->orderByDesc('e.id')->limit(100)->get()->map(function ($row) {
+                return [
+                    'id' => $row->id,
+                    'employee_name' => $row->employee_name ?: 'Employee',
+                    'college_name' => $row->college_name ?: 'VCSG UUHF',
+                    'department' => $row->department ?: '—',
+                    'designation' => $row->designation ?: '—',
+                    'increment_date' => $row->date_of_joining ?: '—',
+                    'status' => 'Approved',
+                ];
+            });
+
+            return response()->json(['success' => true, 'status' => 'success', 'data' => $rows]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => true, 'status' => 'success', 'data' => []]);
+        }
+    }
+
+    // ==========================================
     // EMPLOYEE GRIEVANCE (ACCUSED & VICTIM)
     // ==========================================
     public function getGrievanceAccused(Request $request): JsonResponse
@@ -949,6 +991,7 @@ class EstablishmentModuleApiController extends Controller
             $category = trim((string) $request->query('category', ''));
             $designation = trim((string) $request->query('designation', ''));
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('designations as d', 'e.designation_id', '=', 'd.id')
                 ->leftJoin('departments as dp', 'e.department_id', '=', 'dp.id')
@@ -1670,8 +1713,13 @@ class EstablishmentModuleApiController extends Controller
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'acp.id',
                     'acp.acp_macp_type',
                     'acp.eligible_date',
@@ -1733,6 +1781,7 @@ class EstablishmentModuleApiController extends Controller
             $category = $request->query('category');
             $search = trim((string) $request->query('search', ''));
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
@@ -1809,6 +1858,7 @@ class EstablishmentModuleApiController extends Controller
             $college = $request->query('college');
             $search = trim((string) $request->query('search', ''));
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
@@ -1883,12 +1933,18 @@ class EstablishmentModuleApiController extends Controller
             $designation = $request->query('designation');
             $search = trim((string) $request->query('search', ''));
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     'e.staff_id',
                     'e.father_husband_name',
@@ -1978,12 +2034,18 @@ class EstablishmentModuleApiController extends Controller
             $college = $request->query('college');
             $search = trim((string) $request->query('search', ''));
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     'e.staff_id',
                     DB::raw("COALESCE(c.company_name, 'College of Forestry') as college_name"),
@@ -2312,8 +2374,13 @@ class EstablishmentModuleApiController extends Controller
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'eq.id',
                     'eq.degree',
                     'eq.mode',
@@ -2392,12 +2459,18 @@ class EstablishmentModuleApiController extends Controller
             $college = $request->query('college');
             $gender = $request->query('gender');
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     'e.username',
                     'e.gender',
@@ -2512,12 +2585,18 @@ class EstablishmentModuleApiController extends Controller
     {
         try {
             $college = $request->query('college');
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('name_prefixes as np', 'e.prefix_id', '=', 'np.id')
                 ->leftJoin('companies as c', 'e.college_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     'e.staff_id',
                     DB::raw("COALESCE(c.company_name, 'College of Forestry') as college_name"),
@@ -2696,11 +2775,17 @@ class EstablishmentModuleApiController extends Controller
             $department = $request->query('department');
             $employee = $request->query('employee');
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('companies as c', 'e.company_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     DB::raw("TRIM(CONCAT(COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) as employee_name"),
                     'e.staff_id',
@@ -2744,8 +2829,13 @@ class EstablishmentModuleApiController extends Controller
                 ->leftJoin('employees as e', 'je.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'e.company_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'je.id',
                     DB::raw("TRIM(CONCAT(COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) as employee_name"),
                     'c.company_name as college_name',
@@ -2802,11 +2892,17 @@ class EstablishmentModuleApiController extends Controller
             $department = $request->query('department');
             $employee = $request->query('employee');
 
+            $user = auth()->user();
             $query = DB::table('employees as e')
                 ->leftJoin('companies as c', 'e.company_id', '=', 'c.id')
                 ->leftJoin('departments as d', 'e.department_id', '=', 'd.id')
-                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id')
-                ->select(
+                ->leftJoin('designations as des', 'e.designation_id', '=', 'des.id');
+
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('e.id', $user->id);
+            }
+
+            $query->select(
                     'e.id',
                     DB::raw("TRIM(CONCAT(COALESCE(e.first_name, ''), ' ', COALESCE(e.last_name, ''))) as employee_name"),
                     'c.company_name as college_name',

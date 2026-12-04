@@ -565,6 +565,9 @@ Route::prefix('v1')->group(function () {
     // 20. Probation Report
     Route::get('probation', [EstablishmentModuleApiController::class, 'getProbationReport']);
 
+    // 21. Increment Approved
+    Route::get('increment-approved', [EstablishmentModuleApiController::class, 'getIncrementApproved']);
+
     // Healthcheck endpoint to verify API connection from mobile
     Route::get('health', function () {
         return response()->json([

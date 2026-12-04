@@ -79,7 +79,7 @@ export default function ModulesScreen() {
       return;
     }
     if (isEmployee && item.id === 'increment-approved') {
-      Alert.alert(item.title, `${item.title} screen is coming soon.`);
+      router.push('/increment-approved');
       return;
     }
     const hasSub = item.subItems && item.subItems.length > 0;
@@ -165,6 +165,18 @@ export default function ModulesScreen() {
             subItems: [
               { id: 'grievance-accused', title: 'Accused' },
               { id: 'grievance-victim', title: 'Victim' },
+            ],
+          };
+        }
+        if (id === 'payroll-report') {
+          return {
+            ...base,
+            title: 'Payroll Report',
+            subItems: [
+              { id: 'pr-income-tax', title: 'Income Tax Scroll' },
+              { id: 'pr-salary-statement', title: 'Salary Statement' },
+              { id: 'pr-form16-new', title: 'Form 16 New Regime' },
+              { id: 'pr-form16-old', title: 'Form 16 Old Regime' },
             ],
           };
         }

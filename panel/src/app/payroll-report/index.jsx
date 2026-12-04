@@ -17,6 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { enterpriseModulesService } from '../../services/enterpriseModulesService';
+import { authService } from '../../services/authService';
 import { exportListToCSV } from '../../utils/csvGenerator';
 
 const SUB_TABS = [
@@ -62,9 +63,19 @@ const EMP_NATURES = ['All', 'Permanent', 'Contractual', 'Ad-hoc'];
 
 export default function PayrollReportsScreen() {
   const { tab: initialTabParam } = useLocalSearchParams();
-  const validTabIds = useMemo(() => new Set(SUB_TABS.map((t) => t.id)), []);
+  const isEmployee = authService.getUser()?.role_id === 2;
+  const EMPLOYEE_TAB_IDS = new Set(['income_tax', 'salary_statement', 'form16_new', 'form16_old']);
+  const visibleTabs = useMemo(
+    () => (isEmployee ? SUB_TABS.filter((t) => EMPLOYEE_TAB_IDS.has(t.id)) : SUB_TABS),
+    [isEmployee]
+  );
+  const validTabIds = useMemo(() => new Set(visibleTabs.map((t) => t.id)), [visibleTabs]);
   const [activeTab, setActiveTab] = useState(
-    initialTabParam && validTabIds.has(String(initialTabParam)) ? String(initialTabParam) : 'gpf_details'
+    initialTabParam && validTabIds.has(String(initialTabParam))
+      ? String(initialTabParam)
+      : isEmployee
+      ? 'income_tax'
+      : 'gpf_details'
   );
   const [toast, setToast] = useState(null);
 
@@ -101,6 +112,7 @@ export default function PayrollReportsScreen() {
   const [f16OtherInc, setF16OtherInc] = useState('');
   const [f16Sec80C, setF16Sec80C] = useState('');
   const [f16Sec80D, setF16Sec80D] = useState('');
+  const [f16Challan, setF16Challan] = useState({});
   const [f16Generating, setF16Generating] = useState(false);
 
   // Modals
@@ -245,7 +257,7 @@ export default function PayrollReportsScreen() {
       {/* Sub-Tabs */}
       <View style={styles.tabsBarWrapper}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScrollContent}>
-          {SUB_TABS.map((tab) => {
+          {visibleTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <TouchableOpacity
@@ -334,6 +346,47 @@ export default function PayrollReportsScreen() {
                 <TextInput style={[styles.inputBox, { marginTop: 8 }]} placeholder="u/s 80C + 80CCD(2) (Max 1.5 Lakh)" value={f16Sec80C} onChangeText={setF16Sec80C} keyboardType="numeric" />
                 <TextInput style={[styles.inputBox, { marginTop: 8 }]} placeholder="80D Medical Insurance (Max 25,000)" value={f16Sec80D} onChangeText={setF16Sec80D} keyboardType="numeric" />
 
+                <Text style={[styles.sectionHeading, { marginTop: 16 }]}>
+                  Details of Tax Deducted and Deposited into Central Government Account Through Challan
+                </Text>
+                <Text style={{ fontSize: 11, color: '#64748B', marginBottom: 8 }}>
+                  (The Employer to provide payment wise details of tax deducted and deposited with respect to the employee)
+                </Text>
+                {['April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'January', 'February', 'March'].map((m) => (
+                  <View key={m} style={{ borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, padding: 10, marginBottom: 8, backgroundColor: '#F8FAFC', gap: 6 }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: '#4F46E5' }}>{m}</Text>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      <TextInput
+                        style={[styles.inputBox, { flex: 1 }]}
+                        placeholder={`Tax Deposited (${m})`}
+                        keyboardType="numeric"
+                        value={f16Challan[m]?.tax || ''}
+                        onChangeText={(v) => setF16Challan((p) => ({ ...p, [m]: { ...p[m], tax: v } }))}
+                      />
+                      <TextInput
+                        style={[styles.inputBox, { flex: 1 }]}
+                        placeholder={`BSR Code (${m})`}
+                        value={f16Challan[m]?.bsr || ''}
+                        onChangeText={(v) => setF16Challan((p) => ({ ...p, [m]: { ...p[m], bsr: v } }))}
+                      />
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      <TextInput
+                        style={[styles.inputBox, { flex: 1 }]}
+                        placeholder="Date (dd/mm/yyyy)"
+                        value={f16Challan[m]?.date || ''}
+                        onChangeText={(v) => setF16Challan((p) => ({ ...p, [m]: { ...p[m], date: v } }))}
+                      />
+                      <TextInput
+                        style={[styles.inputBox, { flex: 1 }]}
+                        placeholder="Challan Serial No."
+                        value={f16Challan[m]?.serial || ''}
+                        onChangeText={(v) => setF16Challan((p) => ({ ...p, [m]: { ...p[m], serial: v } }))}
+                      />
+                    </View>
+                  </View>
+                ))}
+
                 <TouchableOpacity
                   style={[styles.purpleSearchBtn, { marginTop: 16 }]}
                   disabled={f16Generating}
@@ -353,7 +406,19 @@ export default function PayrollReportsScreen() {
                   <Text style={styles.bannerSubtitleText}>Filter and view {activeTabMeta.label} records</Text>
                 </View>
                 <View style={styles.cardBody}>
-                  {isYearTab ? (
+                  {isEmployee && activeTab === 'income_tax' ? (
+                    <>
+                      <Text style={styles.fieldLabel}>Month Year</Text>
+                      <TextInput style={styles.inputBox} value={monthYear} onChangeText={setMonthYear} placeholder="e.g. December 2026" />
+                    </>
+                  ) : isEmployee && activeTab === 'salary_statement' ? (
+                    <>
+                      <Text style={styles.fieldLabel}>Select Month From</Text>
+                      <TextInput style={styles.inputBox} value={monthYear} onChangeText={setMonthYear} placeholder="e.g. December 2026" />
+                      <Text style={[styles.fieldLabel, { marginTop: 10 }]}>Select Month To</Text>
+                      <TextInput style={styles.inputBox} value={monthYear} onChangeText={setMonthYear} placeholder="e.g. December 2026" />
+                    </>
+                  ) : isYearTab ? (
                     <>
                       <Text style={styles.fieldLabel}>Select Financial Year *</Text>
                       <TouchableOpacity

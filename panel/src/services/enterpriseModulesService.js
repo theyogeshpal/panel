@@ -1662,6 +1662,9 @@ export const enterpriseModulesService = {
   deleteGrievanceVictim: (id) =>
     postWithFallback(`/grievance/victim/${id}/delete`, {}, 'Grievance deleted'),
 
+  getIncrementApproved: (refresh = false) =>
+    fetchWithFallback('/increment-approved', [], { forceRefresh: refresh }),
+
   getTerminations: (refresh = false) =>
     fetchWithFallback('/core-hr/terminations', SEED_DATA.terminations, { forceRefresh: refresh }),
   addTermination: (payload) =>

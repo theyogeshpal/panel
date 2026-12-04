@@ -52,6 +52,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -100,6 +101,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -119,6 +121,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -235,6 +240,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -283,6 +289,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -302,6 +309,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -417,6 +427,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -465,6 +476,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -484,6 +496,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -609,6 +624,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -657,6 +673,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -676,6 +693,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -791,6 +811,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -839,6 +860,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -858,6 +880,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -974,6 +999,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1022,6 +1048,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1041,6 +1068,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -1168,6 +1198,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1216,6 +1247,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1235,6 +1267,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -1351,6 +1386,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1399,6 +1435,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1418,6 +1455,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -1539,6 +1579,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1587,6 +1628,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1606,6 +1648,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -1739,6 +1784,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1787,6 +1833,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1806,6 +1853,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -1922,6 +1972,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1970,6 +2021,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -1989,6 +2041,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -2104,6 +2159,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2152,6 +2208,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2171,6 +2228,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -2283,6 +2343,7 @@ class OperationsModuleApiController extends Controller
     {
         try {
             $status = $request->query('status', 'all');
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('leave_types as lt', 'l.leave_type_id', '=', 'lt.id')
@@ -2316,6 +2377,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2364,6 +2426,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2383,6 +2446,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -2500,6 +2566,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2548,6 +2615,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2567,6 +2635,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -2683,6 +2754,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2731,6 +2803,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2750,6 +2823,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -2865,6 +2941,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2913,6 +2990,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -2932,6 +3010,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3061,6 +3142,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3109,6 +3191,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3128,6 +3211,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3243,6 +3329,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3291,6 +3378,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3310,6 +3398,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3428,6 +3519,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3476,6 +3568,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3495,6 +3588,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3611,6 +3707,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3659,6 +3756,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3678,6 +3776,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3808,6 +3909,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3856,6 +3958,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -3875,6 +3978,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -3991,6 +4097,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4039,6 +4146,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4058,6 +4166,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -4173,6 +4284,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4221,6 +4333,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4240,6 +4353,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -4365,6 +4481,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4413,6 +4530,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4432,6 +4550,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -4548,6 +4669,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4596,6 +4718,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4615,6 +4738,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -4736,6 +4862,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4784,6 +4911,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4803,6 +4931,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -4923,6 +5054,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4971,6 +5103,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -4990,6 +5123,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -5105,6 +5241,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5153,6 +5290,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5172,6 +5310,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -5288,6 +5429,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5336,6 +5478,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5355,6 +5498,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -5480,6 +5626,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5528,6 +5675,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5547,6 +5695,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -5662,6 +5813,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5710,6 +5862,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5729,6 +5882,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -5844,6 +6000,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5892,6 +6049,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -5911,6 +6069,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6027,6 +6188,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6075,6 +6237,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6094,6 +6257,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6241,6 +6407,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6289,6 +6456,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6308,6 +6476,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6424,6 +6595,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6472,6 +6644,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6491,6 +6664,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6606,6 +6782,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6654,6 +6831,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6673,6 +6851,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6813,6 +6994,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6861,6 +7043,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -6880,6 +7063,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -6997,6 +7183,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7045,6 +7232,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7064,6 +7252,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -7181,6 +7372,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7229,6 +7421,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7248,6 +7441,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -7402,6 +7598,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7450,6 +7647,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7469,6 +7667,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -7590,6 +7791,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7638,6 +7840,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7657,6 +7860,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -7789,6 +7995,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7837,6 +8044,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -7856,6 +8064,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -7971,6 +8182,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8019,6 +8231,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8038,6 +8251,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -8183,6 +8399,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8231,6 +8448,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8250,6 +8468,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -8371,6 +8592,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8419,6 +8641,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8438,6 +8661,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -8553,6 +8779,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8601,6 +8828,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8620,6 +8848,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -8751,6 +8982,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8799,6 +9031,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8818,6 +9051,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -8938,6 +9174,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -8986,6 +9223,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9005,6 +9243,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -9120,6 +9361,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9168,6 +9410,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9187,6 +9430,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -9312,6 +9558,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9360,6 +9607,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9379,6 +9627,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -9499,6 +9750,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9547,6 +9799,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9566,6 +9819,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -9681,6 +9937,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9729,6 +9986,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9748,6 +10006,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -9880,6 +10141,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9928,6 +10190,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -9947,6 +10210,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -10062,6 +10328,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10110,6 +10377,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10129,6 +10397,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -10264,6 +10535,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10312,6 +10584,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10331,6 +10604,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -10448,6 +10724,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10496,6 +10773,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10515,6 +10793,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -10692,6 +10973,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10740,6 +11022,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10759,6 +11042,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -10880,6 +11166,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10928,6 +11215,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -10947,6 +11235,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -11079,6 +11370,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -11127,6 +11419,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -11146,6 +11439,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
@@ -11178,6 +11474,7 @@ class OperationsModuleApiController extends Controller
         try {
             $college = $request->query('college');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -11226,6 +11523,7 @@ class OperationsModuleApiController extends Controller
             $toDate = $request->query('to_date');
             $status = $request->query('status');
 
+            $user = auth()->user();
             $query = DB::table('leaves as l')
                 ->leftJoin('employees as e', 'l.employee_id', '=', 'e.id')
                 ->leftJoin('companies as c', 'l.company_id', '=', 'c.id')
@@ -11245,6 +11543,9 @@ class OperationsModuleApiController extends Controller
                     'l.created_at as applied_on'
                 );
 
+            if ($user && (int) ($user->role_users_id ?? 0) === 2) {
+                $query->where('l.employee_id', $user->id);
+            }
             if ($college && $college !== 'All' && !str_contains($college, 'All Institutes')) {
                 $query->where('c.company_name', 'like', "%{$college}%");
             }
