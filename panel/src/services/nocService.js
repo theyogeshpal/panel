@@ -31,7 +31,7 @@ export async function fetchNocApplications({ tab = 'all', search = '', page = 1,
   } catch (err) {
     console.log('[nocService] Fetch applications fallback:', err.message);
 
-    let allList = [...NOC_APPLICATIONS_MOCK];
+    let allList = [];
     const countPending = allList.filter((a) => a.status === 'Forwarded to Admin').length;
     const countIssued = allList.filter((a) => a.status === 'Issued').length;
     const countAll = allList.length;
@@ -84,7 +84,7 @@ export async function fetchNocDetails(id) {
     throw new Error('Invalid response structure');
   } catch (err) {
     console.log('[nocService] Fetch details fallback:', err.message);
-    const found = NOC_APPLICATIONS_MOCK.find((a) => a.id === String(id)) || NOC_APPLICATIONS_MOCK[0];
+    const found = null;
     return {
       isLive: false,
       data: {

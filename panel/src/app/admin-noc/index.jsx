@@ -330,7 +330,7 @@ export default function AdminNocScreen() {
         </View>
 
         {/* Tab Switcher Pills matching Screenshot 1, 2, 3 */}
-        <View style={styles.tabsRow}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsRow}>
           <TouchableOpacity
             style={[styles.tabPill, activeTab === 'pending' && styles.tabPillActive]}
             onPress={() => setActiveTab('pending')}
@@ -390,7 +390,7 @@ export default function AdminNocScreen() {
               All Applications {counts.all}
             </Text>
           </TouchableOpacity>
-        </View>
+        </ScrollView>
 
         {/* Search & Filter Bar matching Screenshot 1, 2, 3 */}
         <View style={styles.searchFilterRow}>

@@ -23,10 +23,9 @@ export const customizeSettingService = {
       if (res && res.success) {
         return res;
       }
-      return { success: true, data: GENERAL_SETTINGS_MOCK };
+      return { success: true, data: {} };
     } catch (e) {
-      console.warn('API getGeneralSettings fallback:', e.message);
-      return { success: true, data: GENERAL_SETTINGS_MOCK };
+      return { success: false, data: {} };
     }
   },
 
@@ -38,8 +37,7 @@ export const customizeSettingService = {
       });
       return res;
     } catch (e) {
-      console.warn('API updateGeneralSettings fallback:', e.message);
-      return { success: true, message: 'General settings updated successfully (offline/fallback mode).' };
+      return { success: false, message: e.message || 'Failed to update general settings.' };
     }
   },
 
@@ -57,10 +55,9 @@ export const customizeSettingService = {
           },
         };
       }
-      return { success: true, data: MAIL_SETTINGS_MOCK };
+      return { success: true, data: {} };
     } catch (e) {
-      console.warn('API getMailSettings fallback:', e.message);
-      return { success: true, data: MAIL_SETTINGS_MOCK };
+      return { success: false, data: {} };
     }
   },
 
@@ -88,15 +85,16 @@ export const customizeSettingService = {
         return {
           ...res,
           data: {
-            ...QUALIFICATIONS_MOCK,
+            education_levels: [],
+            specializations: [],
             ...(res.data || {}),
           },
         };
       }
-      return { success: true, data: QUALIFICATIONS_MOCK };
+      return { success: true, data: { education_levels: [], specializations: [] } };
     } catch (e) {
       console.warn('API getQualifications fallback:', e.message);
-      return { success: true, data: QUALIFICATIONS_MOCK };
+      return { success: true, data: { education_levels: [], specializations: [] } };
     }
   },
 
@@ -172,13 +170,13 @@ export const customizeSettingService = {
       }
       return {
         success: true,
-        data: VARIABLE_SETTINGS_MOCK[mockKey] || VARIABLE_SETTINGS_MOCK.leave_types || [],
+        data: [],
       };
     } catch (e) {
       console.warn('API getVariables fallback:', e.message);
       return {
         success: true,
-        data: VARIABLE_SETTINGS_MOCK[mockKey] || VARIABLE_SETTINGS_MOCK.leave_types || [],
+        data: [],
       };
     }
   },

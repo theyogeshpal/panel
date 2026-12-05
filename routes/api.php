@@ -29,6 +29,22 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('v1')->group(function () {
+    Route::get('health', function () {
+        try {
+            \Illuminate\Support\Facades\DB::select('SELECT 1');
+            return response()->json([
+                'status' => 'ok',
+                'db' => 'connected',
+                'php' => PHP_VERSION,
+                'laravel' => app()->version(),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    });
     // 0. Authentication Endpoints (Admin & Employee Mobile Login + OTP)
     Route::prefix('auth')->group(function () {
         Route::post('login', [AuthApiController::class, 'login']);

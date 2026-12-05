@@ -97,7 +97,7 @@ export async function fetchQualificationsApprovals() {
     }
     throw new Error('Invalid JSON');
   } catch (error) {
-    return { isLive: false, items: QUALIFICATIONS_APPROVALS };
+    return { isLive: false, items: [] };
   }
 }
 
@@ -121,7 +121,7 @@ export async function fetchPreviousServiceApprovals() {
     }
     throw new Error('Invalid JSON');
   } catch (error) {
-    return { isLive: false, items: PREVIOUS_SERVICE_APPROVALS };
+    return { isLive: false, items: [] };
   }
 }
 

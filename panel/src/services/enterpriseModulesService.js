@@ -1584,12 +1584,12 @@ async function fetchWithFallback(endpoint, fallbackData, options = {}) {
   try {
     const res = await apiFetch(endpoint, options);
     if (res && (res.success || res.status === 'success')) {
-      return { isLive: true, data: res.data ?? fallbackData, message: res.message };
+      return { isLive: true, data: res.data ?? (Array.isArray(fallbackData) ? [] : {}), message: res.message };
     }
   } catch (e) {
-    // Graceful fallback when LAN backend is offline
+    // No dummy fallback: always use live API
   }
-  return { isLive: false, data: fallbackData, message: null };
+  return { isLive: false, data: Array.isArray(fallbackData) ? [] : {}, message: null };
 }
 
 async function postWithFallback(endpoint, body, fallbackMessage) {
@@ -1601,10 +1601,10 @@ async function postWithFallback(endpoint, body, fallbackMessage) {
     if (res && (res.success || res.status === 'success')) {
       return { success: true, isLive: true, data: res.data, message: res.message || fallbackMessage };
     }
+    return { success: false, isLive: true, data: null, message: res?.message || 'Request failed' };
   } catch (e) {
-    // Offline fallback
+    return { success: false, isLive: false, data: null, message: e?.message || 'Server unreachable' };
   }
-  return { success: true, isLive: false, data: { id: Date.now(), ...body }, message: `${fallbackMessage} (offline mode)` };
 }
 
 export const enterpriseModulesService = {

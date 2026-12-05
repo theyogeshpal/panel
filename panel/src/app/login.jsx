@@ -24,6 +24,13 @@ export default function LoginScreen() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [captchaCode, setCaptchaCode] = useState(() => String(Math.floor(1000 + Math.random() * 9000)));
+  const [captchaInput, setCaptchaInput] = useState('');
+
+  const refreshCaptcha = () => {
+    setCaptchaCode(String(Math.floor(1000 + Math.random() * 9000)));
+    setCaptchaInput('');
+  };
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -46,6 +53,11 @@ export default function LoginScreen() {
     }
     if (!cleanPass) {
       setErrorMessage('Please enter your password.');
+      return;
+    }
+    if (captchaInput.trim() !== captchaCode) {
+      setErrorMessage('Invalid security captcha. Please try again.');
+      refreshCaptcha();
       return;
     }
 
@@ -201,9 +213,9 @@ export default function LoginScreen() {
 
               {!otpStep && (
                 <>
-                  {/* Input 1: Email Address / Username */}
+                  {/* Input 1: UID / Username / Email */}
                   <View style={styles.fieldGroup}>
-                    <Text style={styles.fieldLabel}>Email Address</Text>
+                    <Text style={styles.fieldLabel}>UID / Email</Text>
                     <View style={styles.pillInputWrapper}>
                       <TextInput
                         style={styles.pillTextInput}
@@ -212,7 +224,7 @@ export default function LoginScreen() {
                           setUsername(val);
                           if (errorMessage) setErrorMessage('');
                         }}
-                        placeholder="Your Email Address"
+                        placeholder="Enter your UID or Email"
                         placeholderTextColor="#94A3B8"
                         autoCapitalize="none"
                         autoCorrect={false}
@@ -255,6 +267,38 @@ export default function LoginScreen() {
                           color="#64748B"
                         />
                       </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  {/* Input 3: Human Verification (Security Captcha) */}
+                  <View style={styles.fieldGroup}>
+                    <Text style={styles.fieldLabel}>Human Verification (Security Captcha)</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                      <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 11, minWidth: 96, alignItems: 'center' }}>
+                        <Text style={{ fontSize: 16, fontWeight: '800', letterSpacing: 4, color: '#0F172A' }}>
+                          {captchaCode}
+                        </Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={refreshCaptcha}
+                        style={{ backgroundColor: '#EEF2FF', borderWidth: 1, borderColor: '#C7D2FE', borderRadius: 12, padding: 11 }}
+                      >
+                        <Feather name="refresh-cw" size={16} color="#4F46E5" />
+                      </TouchableOpacity>
+                      <View style={[styles.pillInputWrapper, { flex: 1 }]}>
+                        <TextInput
+                          style={styles.pillTextInput}
+                          value={captchaInput}
+                          onChangeText={(val) => {
+                            setCaptchaInput(val);
+                            if (errorMessage) setErrorMessage('');
+                          }}
+                          placeholder="Enter captcha"
+                          placeholderTextColor="#94A3B8"
+                          keyboardType="number-pad"
+                          maxLength={4}
+                        />
+                      </View>
                     </View>
                   </View>
 
@@ -352,6 +396,40 @@ export default function LoginScreen() {
                       )}
                     </LinearGradient>
                   </TouchableOpacity>
+
+                  {/* Dummy Credentials Quick Pill */}
+                  <TouchableOpacity
+                    style={styles.dummyPill}
+                    onPress={() => {
+                      setUsername('admin');
+                      setPassword('Uuhf@2026');
+                      setCaptchaInput(captchaCode);
+                      setErrorMessage('');
+                    }}
+                    activeOpacity={0.7}
+                  >
+                    <Feather name="key" size={13} color="#4F46E5" />
+                    <Text style={styles.dummyPillText}>
+                      Dummy Admin: <Text style={{ fontWeight: '800', color: '#312E81' }}>admin / Uuhf@2026</Text> (Tap to fill)
+                    </Text>
+                  </TouchableOpacity>
+
+                  {/* Dummy Employee Credentials Quick Pill */}
+                  <TouchableOpacity
+                    style={[styles.dummyPill, { marginTop: 8, backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' }]}
+                    onPress={() => {
+                      setUsername('employee');
+                      setPassword('Emp@2026');
+                      setCaptchaInput(captchaCode);
+                      setErrorMessage('');
+                    }}
+                    activeOpacity={0.7}
+                  >
+                    <Feather name="user" size={13} color="#059669" />
+                    <Text style={[styles.dummyPillText, { color: '#065F46' }]}>
+                      Dummy Employee: <Text style={{ fontWeight: '800', color: '#047857' }}>employee / Emp@2026</Text> (OTP: 123456)
+                    </Text>
+                  </TouchableOpacity>
                 </>
               ) : (
                 <>
@@ -385,6 +463,7 @@ export default function LoginScreen() {
                     onPress={() => {
                       setUsername('admin');
                       setPassword('Uuhf@2026');
+                      setCaptchaInput(captchaCode);
                       setErrorMessage('');
                     }}
                     activeOpacity={0.7}
@@ -401,6 +480,7 @@ export default function LoginScreen() {
                     onPress={() => {
                       setUsername('employee');
                       setPassword('Emp@2026');
+                      setCaptchaInput(captchaCode);
                       setErrorMessage('');
                     }}
                     activeOpacity={0.7}

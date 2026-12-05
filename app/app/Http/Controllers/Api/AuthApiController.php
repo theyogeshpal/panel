@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Auth\EmployeeOtpController;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -85,7 +84,7 @@ class AuthApiController extends Controller
         $password = $request->input('password');
 
         // Find user by username or email
-        $user = User::where('username', $loginInput)
+        $user = DB::table('users')->where('username', $loginInput)
             ->orWhere('email', $loginInput)
             ->first();
 
@@ -141,7 +140,9 @@ class AuthApiController extends Controller
             ], now()->addMinutes(10));
 
             $userName = trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? '')) ?: $user->username;
-            EmployeeOtpController::sendOtpMail($email, $userName, $otp);
+            if (class_exists(\App\Http\Controllers\Auth\EmployeeOtpController::class)) {
+                \App\Http\Controllers\Auth\EmployeeOtpController::sendOtpMail($email, $userName, $otp);
+            }
 
             return response()->json([
                 'success' => true,
@@ -191,7 +192,7 @@ class AuthApiController extends Controller
             ], 401);
         }
 
-        $user = User::find($userId);
+        $user = DB::table('users')->where('id', $userId)->first();
         if (!$user) {
             return response()->json([
                 'success' => false,
@@ -214,7 +215,7 @@ class AuthApiController extends Controller
         ]);
 
         $userId = (int) $request->input('user_id');
-        $user = User::find($userId);
+        $user = DB::table('users')->where('id', $userId)->first();
 
         if (!$user || (int) $user->role_users_id !== 2) {
             return response()->json([
@@ -350,7 +351,7 @@ class AuthApiController extends Controller
             $userId = $request->input('user_id');
         }
 
-        $user = $userId ? User::find($userId) : User::where('role_users_id', 1)->first();
+        $user = $userId ? DB::table('users')->where('id', $userId)->first() : DB::table('users')->where('role_users_id', 1)->first();
 
         if (!$user) {
             return response()->json([

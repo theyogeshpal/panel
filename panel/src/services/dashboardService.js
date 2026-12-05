@@ -73,7 +73,14 @@ export async function fetchDashboardSummary(forceRefresh = false) {
     throw new Error('Invalid JSON payload structure received');
   } catch (error) {
     return {
-      ...FALLBACK_DASHBOARD_DATA,
+      isLive: false,
+      source: 'API_ERROR',
+      statusMessage: error.message || 'Network request failed',
+      metrics: [],
+      announcements: [],
+      submissions: [],
+      celebrations: [],
+      retirements: [],
       errorDetails: error.message || 'Network request failed',
       lastAttemptAt: new Date().toLocaleTimeString(),
     };
@@ -94,7 +101,7 @@ export async function fetchCelebrations(forceRefresh = false) {
     }
     throw new Error('No live celebration items returned');
   } catch (err) {
-    return { isLive: false, source: 'INSTITUTIONAL_CACHE', items: CELEBRATIONS };
+    return { isLive: false, source: 'API_ERROR', items: [] };
   }
 }
 
@@ -112,7 +119,7 @@ export async function fetchRetirements(forceRefresh = false) {
     }
     throw new Error('No live retirement items returned');
   } catch (err) {
-    return { isLive: false, source: 'INSTITUTIONAL_CACHE', items: RETIREMENTS };
+    return { isLive: false, source: 'API_ERROR', items: [] };
   }
 }
 
