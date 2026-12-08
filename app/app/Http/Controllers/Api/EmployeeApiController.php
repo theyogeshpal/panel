@@ -41,7 +41,7 @@ class EmployeeApiController extends Controller
             ])
             ->leftJoin('employees', 'users.id', '=', 'employees.id')
             ->select('users.*')
-            ->where('users.role_users_id', '!=', 1)
+            ->where('users.role_users_id', 2)
             ->orderBy('employees.college_id', 'asc')
             ->orderBy('users.id', 'asc');
 

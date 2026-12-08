@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   StyleSheet,
   View,
@@ -201,41 +201,7 @@ export default function AttendanceScreen({ initialTabOverride }) {
   const [endDate, setEndDate] = useState('');
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [attendanceRecords, setAttendanceRecords] = useState([
-    {
-      id: 1,
-      employee_id: 1,
-      employee_name: 'Dr. John Cena',
-      college_name: 'Institute of Medicinal and Aromatic Plant',
-      attendance_date: '2026-11-27',
-      clock_in: '09:30 AM',
-      clock_out: '05:30 PM',
-      total_work: '08:00',
-      attendance_status: 'P',
-    },
-    {
-      id: 2,
-      employee_id: 1,
-      employee_name: 'Dr. John Cena',
-      college_name: 'Institute of Medicinal and Aromatic Plant',
-      attendance_date: '2026-11-26',
-      clock_in: '09:15 AM',
-      clock_out: '05:45 PM',
-      total_work: '08:30',
-      attendance_status: 'P',
-    },
-    {
-      id: 3,
-      employee_id: 1,
-      employee_name: 'Dr. John Cena',
-      college_name: 'Institute of Medicinal and Aromatic Plant',
-      attendance_date: '2026-11-25',
-      clock_in: '09:30 AM',
-      clock_out: '05:30 PM',
-      total_work: '08:00',
-      attendance_status: 'P',
-    },
-  ]);
+  const [attendanceRecords, setAttendanceRecords] = useState([]);
 
   // Modal for Add / Edit Attendance
   const [modalVisible, setModalVisible] = useState(false);
@@ -890,8 +856,8 @@ export default function AttendanceScreen({ initialTabOverride }) {
                       <td>${idx + 1}</td>
                       <td>${r.attendance_date}</td>
                       <td>${r.employee_name}</td>
-                      <td>${r.clock_in || '—'}</td>
-                      <td>${r.clock_out || '—'}</td>
+                      <td>${r.clock_in || 'â€”'}</td>
+                      <td>${r.clock_out || 'â€”'}</td>
                       <td>${r.total_work || '08:00'}</td>
                       <td>${r.attendance_status || 'P'}</td>
                     </tr>`
@@ -933,7 +899,7 @@ export default function AttendanceScreen({ initialTabOverride }) {
 
         <View style={styles.topHeaderTitleBox}>
           <Text style={styles.topHeaderTitle}>Attendance</Text>
-          <Text style={styles.topHeaderSubtitle}>HRMS Enterprise Portal • Timesheet</Text>
+          <Text style={styles.topHeaderSubtitle}>HRMS Enterprise Portal â€¢ Timesheet</Text>
         </View>
 
         <View style={styles.topHeaderRight}>
@@ -1243,14 +1209,14 @@ export default function AttendanceScreen({ initialTabOverride }) {
                 <View style={{ flex: 1 }}>
                   <View style={styles.timeBadgeIn}>
                     <Ionicons name="arrow-down-circle" size={12} color="#059669" />
-                    <Text style={styles.timeBadgeInText}>{item.clock_in || '—'}</Text>
+                    <Text style={styles.timeBadgeInText}>{item.clock_in || 'â€”'}</Text>
                   </View>
                 </View>
 
                 <View style={{ flex: 1 }}>
                   <View style={styles.timeBadgeOut}>
                     <Ionicons name="arrow-up-circle" size={12} color="#D97706" />
-                    <Text style={styles.timeBadgeOutText}>{item.clock_out || '—'}</Text>
+                    <Text style={styles.timeBadgeOutText}>{item.clock_out || 'â€”'}</Text>
                   </View>
                 </View>
 
@@ -3072,3 +3038,4 @@ const styles = StyleSheet.create({
     color: '#475569',
   },
 });
+

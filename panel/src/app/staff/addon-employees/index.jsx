@@ -494,7 +494,7 @@ export default function AddonEmployeesScreen() {
         </View>
 
         {/* Filter Tabs */}
-        <View style={styles.filterTabsContainer}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterTabsContainer}>
           <TouchableOpacity
             style={[styles.filterTab, activeFilter === 'all' && styles.filterTabActive]}
             onPress={() => setActiveFilter('all')}
@@ -519,7 +519,7 @@ export default function AddonEmployeesScreen() {
               Pending Relieving Letter
             </Text>
           </TouchableOpacity>
-        </View>
+        </ScrollView>
 
         {/* List Section */}
         {isLoading && !isRefreshing ? (

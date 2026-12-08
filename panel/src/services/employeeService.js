@@ -141,7 +141,7 @@ export async function submitPreviousServiceAction(id, action, remarks = '') {
  * 3. PAGE 3: UNIVERSITY DIRECTORY & CONTACTS
  * ========================================================================= */
 
-export async function fetchUniversityDirectory({ search = '', page = 1, perPage = 20 } = {}) {
+export async function fetchUniversityDirectory({ search = '', page = 1, perPage = 1000 } = {}) {
   try {
     const query = new URLSearchParams();
     if (search) query.append('search', search);
@@ -159,26 +159,11 @@ export async function fetchUniversityDirectory({ search = '', page = 1, perPage 
     }
     throw new Error('Invalid JSON format');
   } catch (error) {
-    let filtered = UNIVERSITY_DIRECTORY;
-    if (search.trim()) {
-      const q = search.toLowerCase().trim();
-      filtered = UNIVERSITY_DIRECTORY.filter(
-        (emp) =>
-          emp.name.toLowerCase().includes(q) ||
-          emp.designation.toLowerCase().includes(q) ||
-          emp.email.toLowerCase().includes(q) ||
-          emp.mobile.includes(q)
-      );
-    }
     return {
       isLive: false,
-      source: 'OFFLINE_CACHE',
-      items: filtered,
-      pagination: {
-        total: UNIVERSITY_DIRECTORY.length,
-        current_page: 1,
-        per_page: perPage,
-      },
+      source: 'API_ERROR',
+      items: [],
+      pagination: { total: 0, current_page: 1, per_page: perPage },
     };
   }
 }
@@ -267,7 +252,7 @@ export async function updateUser(userId, userData) {
  * 5. ADDON EMPLOYEE DIRECTORY (hrms.vcsguuhf.ac.in/staff/employees)
  * ========================================================================= */
 
-export async function fetchAddonEmployees({ search = '', page = 1, perPage = 10 } = {}) {
+export async function fetchAddonEmployees({ search = '', page = 1, perPage = 1000 } = {}) {
   try {
     const query = new URLSearchParams();
     if (search) query.append('search', search);
@@ -383,7 +368,7 @@ export async function uploadRelievingLetter(employeeId, file) {
 /* =========================================================================
  * 5. RETIRED EMPLOYEES DIRECTORY (SCREENSHOT 1)
  * ========================================================================= */
-export async function fetchRetiredEmployees({ search = '', page = 1, perPage = 10, nature = '' } = {}) {
+export async function fetchRetiredEmployees({ search = '', page = 1, perPage = 1000, nature = '' } = {}) {
   try {
     const query = new URLSearchParams();
     if (search) query.append('search', search);

@@ -54,7 +54,7 @@ export default function CustomizeSettingScreen() {
     site_logo: '',
     time_zone: 'UTC/GMT +05:30 - Asia/Kolkata',
     date_format: 'dd-mm-yyyy(23-05-2020)',
-    currency: '₹',
+    currency: 'â‚¹',
     currency_format: 'prefix',
     default_payment_bank: 'State Bank of India (Main Campus)',
     enable_clockin_clockout: true,
@@ -70,7 +70,7 @@ export default function CustomizeSettingScreen() {
     mail_host: 'mail.vcsguuhf.ac.in',
     mail_port: '465',
     mail_address: 'no-reply@vcsguuhf.ac.in',
-    mail_password: '••••••••••••',
+    mail_password: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢',
     mail_from_name: 'UUHF HRMS',
     encryption: 'ssl',
   });
@@ -331,7 +331,7 @@ export default function CustomizeSettingScreen() {
       activeVarSubTab === 'house_type'
         ? { type: simpleVarName.trim(), name: simpleVarName.trim(), units: Number(simpleVarExtra) || 0 }
         : activeVarSubTab === 'warning_type'
-          ? { name: simpleVarName.trim(), severity: simpleVarExtra.trim() || 'Medium' }
+          ? { name: simpleVarName.trim() }
           : activeVarSubTab === 'termination_type'
             ? { name: simpleVarName.trim(), notice_days: Number(simpleVarExtra) || 30 }
             : activeVarSubTab === 'nature_of_employment'
@@ -583,110 +583,6 @@ export default function CustomizeSettingScreen() {
                     <Text style={styles.selectValueText}>{generalForm.date_format}</Text>
                     <Ionicons name="chevron-down" size={16} color="#6B7280" />
                   </TouchableOpacity>
-                </View>
-
-                <View style={styles.formRow}>
-                  <View style={styles.formCol}>
-                    <Text style={styles.fieldLabel}>Currency</Text>
-                    <TextInput
-                      style={styles.input}
-                      value={generalForm.currency}
-                      onChangeText={(txt) => setGeneralForm({ ...generalForm, currency: txt })}
-                      placeholder="₹"
-                      placeholderTextColor="#9CA3AF"
-                    />
-                  </View>
-                  <View style={styles.formCol}>
-                    <Text style={styles.fieldLabel}>Currency Format</Text>
-                    <TouchableOpacity
-                      style={styles.selectBox}
-                      onPress={() =>
-                        openPicker(
-                          'Currency Format',
-                          ['prefix', 'suffix'],
-                          generalForm.currency_format,
-                          (val) => setGeneralForm({ ...generalForm, currency_format: val })
-                        )
-                      }
-                    >
-                      <Text style={styles.selectValueText}>{generalForm.currency_format}</Text>
-                      <Ionicons name="chevron-down" size={16} color="#6B7280" />
-                    </TouchableOpacity>
-                  </View>
-                </View>
-
-                <View style={styles.formGroup}>
-                  <Text style={styles.fieldLabel}>Default Payment Bank</Text>
-                  <TouchableOpacity
-                    style={styles.selectBox}
-                    onPress={() =>
-                      openPicker(
-                        'Default Payment Bank',
-                        [
-                          'State Bank of India (Main Campus)',
-                          'Punjab National Bank (Bharsar)',
-                          'Union Bank of India (Treasury)',
-                        ],
-                        generalForm.default_payment_bank,
-                        (val) => setGeneralForm({ ...generalForm, default_payment_bank: val })
-                      )
-                    }
-                  >
-                    <Text style={styles.selectValueText}>{generalForm.default_payment_bank}</Text>
-                    <Ionicons name="chevron-down" size={16} color="#6B7280" />
-                  </TouchableOpacity>
-                </View>
-
-                <View style={styles.formGroup}>
-                  <Text style={styles.fieldLabel}>Attendance Device Date Format</Text>
-                  <TouchableOpacity
-                    style={styles.selectBox}
-                    onPress={() =>
-                      openPicker(
-                        'Attendance Device Date Format',
-                        ['d/m/Y', 'm/d/Y', 'Y-m-d', 'd-m-Y'],
-                        generalForm.attendance_device_date_format,
-                        (val) =>
-                          setGeneralForm({ ...generalForm, attendance_device_date_format: val })
-                      )
-                    }
-                  >
-                    <Text style={styles.selectValueText}>
-                      {generalForm.attendance_device_date_format}
-                    </Text>
-                    <Ionicons name="chevron-down" size={16} color="#6B7280" />
-                  </TouchableOpacity>
-                </View>
-
-                <View style={styles.switchRow}>
-                  <Text style={styles.switchLabel}>Enable Clock-In / Clock-Out</Text>
-                  <Switch
-                    value={Boolean(generalForm.enable_clockin_clockout)}
-                    onValueChange={(v) =>
-                      setGeneralForm({ ...generalForm, enable_clockin_clockout: v })
-                    }
-                    trackColor={{ false: '#CBD5E1', true: '#4F46E5' }}
-                  />
-                </View>
-
-                <View style={styles.switchRow}>
-                  <Text style={styles.switchLabel}>Enable Early Clock-In</Text>
-                  <Switch
-                    value={Boolean(generalForm.enable_early_clockin)}
-                    onValueChange={(v) =>
-                      setGeneralForm({ ...generalForm, enable_early_clockin: v })
-                    }
-                    trackColor={{ false: '#CBD5E1', true: '#4F46E5' }}
-                  />
-                </View>
-
-                <View style={styles.switchRow}>
-                  <Text style={styles.switchLabel}>RTL Layout</Text>
-                  <Switch
-                    value={Boolean(generalForm.rtl_layout)}
-                    onValueChange={(v) => setGeneralForm({ ...generalForm, rtl_layout: v })}
-                    trackColor={{ false: '#CBD5E1', true: '#4F46E5' }}
-                  />
                 </View>
 
                 <View style={styles.formGroup}>
@@ -1320,7 +1216,7 @@ export default function CustomizeSettingScreen() {
                           {activeVarSubTab === 'house_type'
                             ? 'Units / Cost'
                             : activeVarSubTab === 'warning_type'
-                              ? 'Severity (Low / Medium / High)'
+                              ? ''
                               : activeVarSubTab === 'termination_type'
                                 ? 'Notice Days'
                                 : activeVarSubTab === 'nature_of_employment'

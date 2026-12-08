@@ -11,6 +11,7 @@ import {
   Modal,
   Platform,
   Alert,
+  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -113,23 +114,20 @@ export default function AdminNocScreen() {
   };
 
   const handleViewPdf = async (pdfName, app = null) => {
-    const docName = pdfName || 'NOC_Application.pdf';
+    const raw = String(pdfName || app?.document_url || app?.signed_noc_document || '').trim();
+    if (!raw) {
+      Alert.alert('No Document', 'No PDF document is attached to this NOC application.');
+      return;
+    }
+    const url = raw.startsWith('http')
+      ? raw
+      : raw.includes('/')
+      ? `https://hrms.vcsguuhf.ac.in/${raw.replace(/^\/+/, '')}`
+      : `https://hrms.vcsguuhf.ac.in/uploads/noc_documents/${encodeURIComponent(raw)}`;
     try {
-      const html = `
-        <html>
-          <body style="font-family: Arial, sans-serif; padding: 24px;">
-            <h2>VCSG UUHF HRMS - NOC Document</h2>
-            <p><strong>Document File:</strong> ${docName}</p>
-            ${app ? `<p><strong>Application No:</strong> ${app.application_number}</p>
-            <p><strong>Applicant:</strong> ${app.applicant_name || app.applicant?.name || ''} (${app.staff_id || ''})</p>
-            <p><strong>Status:</strong> ${app.status}</p>
-            <p><strong>Title:</strong> ${app.title}</p>` : ''}
-          </body>
-        </html>
-      `;
-      await Print.printAsync({ html });
+      await Linking.openURL(url);
     } catch (e) {
-      showToast(`Document: ${docName}`);
+      Alert.alert('Error', 'Unable to open PDF document.');
     }
   };
 

@@ -696,15 +696,8 @@ export default function EmployeesListScreen() {
                     </Text>
                   </View>
 
-                  {/* ACTION: Open Employee Dossier + Purple Edit Button */}
+                  {/* ACTION: Purple Edit Button */}
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                    <TouchableOpacity
-                      style={[styles.editActionButton, { backgroundColor: '#0EA5E9' }]}
-                      onPress={() => router.push(`/staff/employees/${emp.id}`)}
-                      activeOpacity={0.8}
-                    >
-                      <Ionicons name="folder-open-outline" size={17} color="#FFFFFF" />
-                    </TouchableOpacity>
                     <TouchableOpacity
                       style={styles.editActionButton}
                       onPress={() => handleOpenEmployee(emp)}

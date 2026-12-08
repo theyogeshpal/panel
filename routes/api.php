@@ -90,14 +90,15 @@ Route::prefix('v1')->group(function () {
         Route::post('profile-approvals/previous-service/{id}/action', [EmployeeApiController::class, 'actionPreviousServiceApproval']);
 
         // Single Employee Dossier
+        Route::get('addon-directory', [EmployeeApiController::class, 'getAddonEmployees']);
+        Route::post('addon-directory', [EmployeeApiController::class, 'storeAddonEmployee']);
+
         Route::get('{id}', [EmployeeApiController::class, 'show']);
 
         // Update User on Employees List (Edit Modal)
         Route::put('users/{id}', [EmployeeApiController::class, 'updateUser']);
 
-        // Addon Employee Directory & Relieving Letter Upload
-        Route::get('addon-directory', [EmployeeApiController::class, 'getAddonEmployees']);
-        Route::post('addon-directory', [EmployeeApiController::class, 'storeAddonEmployee']);
+        // Relieving Letter Upload
         Route::post('{id}/upload-relieving-letter', [EmployeeApiController::class, 'uploadRelievingLetter']);
 
         // Complete Employee Dossier (10 Tabs & 23 Sub-Modules)

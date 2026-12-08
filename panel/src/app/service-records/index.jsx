@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   StyleSheet,
   View,
@@ -488,39 +488,9 @@ export default function ServiceRecordsScreen() {
   });
 
   // Datasets (Terminations matching Screenshot 1 Dr. John Cena & Database dump)
-  const [terminations, setTerminations] = useState([
-    {
-      id: 1,
-      employee_name: 'Dr. John Cena',
-      college_name: 'Institute of Medicinal and Aromatic Plant',
-      termination_date: '2025-06-25',
-      notice_date: '2025-05-31',
-      termination_type: 'Contract Expiry',
-      file: '1748696641_Indent Book Report Print.pdf',
-      file_url: 'https://hrms.vcsguuhf.ac.in/uploads/termination_files/1748696641_Indent%20Book%20Report%20Print.pdf',
-      other_consulting_officer: 'N/A',
-      reply: '-',
-      description: 'Institutional service completion & formal contract termination.',
-      status: 'Terminated',
-    },
-  ]);
+  const [terminations, setTerminations] = useState([]);
 
-  const [warnings, setWarnings] = useState([
-    {
-      id: 1,
-      employee_name: 'Dr. John Cena',
-      college_name: 'Institute of Medicinal and Aromatic Plant',
-      subject: 'Testing',
-      warning_date: '31-05-2025',
-      warning_type: 'First written warning',
-      file: '1748690292_Indent Book Report Print.pdf',
-      file_url: 'https://hrms.vcsguuhf.ac.in/uploads/warning_files/1748690292_Indent%20Book%20Report%20Print.pdf',
-      other_consulting_officer: 'N/A',
-      reply: '-',
-      description: 'gih',
-      status: 'Active',
-    },
-  ]);
+  const [warnings, setWarnings] = useState([]);
 
   // Modals for adding Termination, Warning, and Viewing Warning Info
   const [addTermModal, setAddTermModal] = useState(false);
@@ -1060,7 +1030,7 @@ export default function ServiceRecordsScreen() {
 
         <View style={styles.topHeaderTitleBox}>
           <Text style={styles.topHeaderTitle}>Service Records</Text>
-          <Text style={styles.topHeaderSubtitle}>HRMS Enterprise Portal • Core HR</Text>
+          <Text style={styles.topHeaderSubtitle}>HRMS Enterprise Portal â€¢ Core HR</Text>
         </View>
 
         <View style={styles.topHeaderRight}>
@@ -1273,7 +1243,7 @@ export default function ServiceRecordsScreen() {
                       <View key={item.id || idx} style={styles.recordCard}>
                         <View style={{ backgroundColor: '#6366F1', paddingHorizontal: 12, paddingVertical: 8, borderTopLeftRadius: 10, borderTopRightRadius: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: -14, marginTop: -14, marginBottom: 10 }}>
                           <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>
-                            #{startIdx + idx + 1} • {item.employee_name || 'Employee'}
+                            #{startIdx + idx + 1} â€¢ {item.employee_name || 'Employee'}
                           </Text>
                           <View style={{ backgroundColor: item.status === 'Approved' ? '#DCFCE7' : item.status === 'Rejected' ? '#FEE2E2' : '#FEF3C7', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 }}>
                             <Text style={{ fontSize: 10, fontWeight: '700', color: item.status === 'Approved' ? '#15803D' : item.status === 'Rejected' ? '#DC2626' : '#D97706' }}>
@@ -1282,10 +1252,10 @@ export default function ServiceRecordsScreen() {
                           </View>
                         </View>
                         <Text style={styles.recordMetaText}>{item.college_name || 'VCSG UUHF'}</Text>
-                        <Text style={styles.recordMetaText}>Department: {item.department || '—'}</Text>
+                        <Text style={styles.recordMetaText}>Department: {item.department || 'â€”'}</Text>
                         <View style={styles.recordDatesRow}>
-                          <Text style={styles.recordDateText}>Resignation Date: {item.resignation_date || '—'}</Text>
-                          <Text style={styles.recordDateText}>Notice Date: {item.notice_date || '—'}</Text>
+                          <Text style={styles.recordDateText}>Resignation Date: {item.resignation_date || 'â€”'}</Text>
+                          <Text style={styles.recordDateText}>Notice Date: {item.notice_date || 'â€”'}</Text>
                         </View>
                         {item.uploaded_file ? (
                           <Text style={{ fontSize: 11, color: '#0284C7', marginTop: 4, fontWeight: '600' }}>
@@ -1816,7 +1786,7 @@ export default function ServiceRecordsScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={[styles.modalCardInfo, isTwoCol && { maxWidth: 680 }]}>
-            {/* Modal Header: Purple bar with "Termination Info" and "×" close icon */}
+            {/* Modal Header: Purple bar with "Termination Info" and "Ã—" close icon */}
             <View style={styles.modalHeaderPurple}>
               <Text style={styles.modalHeaderTitle}>Termination Info</Text>
               <TouchableOpacity
@@ -2159,7 +2129,7 @@ export default function ServiceRecordsScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={[styles.modalCardInfo, isTwoCol && { maxWidth: 680 }]}>
-            {/* Modal Header: Purple bar with "Add Warning" and "×" close icon */}
+            {/* Modal Header: Purple bar with "Add Warning" and "Ã—" close icon */}
             <View style={styles.modalHeaderPurple}>
               <Text style={styles.modalHeaderTitle}>Add Warning</Text>
               <TouchableOpacity
@@ -2453,7 +2423,7 @@ export default function ServiceRecordsScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalCardInfo}>
-            {/* Header: Purple bar with "Warning Info" and "×" close icon */}
+            {/* Header: Purple bar with "Warning Info" and "Ã—" close icon */}
             <View style={styles.modalHeaderPurple}>
               <Text style={styles.modalHeaderTitle}>Warning Info</Text>
               <TouchableOpacity
@@ -3572,3 +3542,4 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 });
+

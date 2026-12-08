@@ -56,22 +56,11 @@ export async function fetchAnnouncements({ search = '', typeId = '' } = {}) {
     }
     throw new Error('Invalid response structure');
   } catch (err) {
-    let filtered = FALLBACK_NOTICES;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      filtered = FALLBACK_NOTICES.filter(
-        (n) => n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q)
-      );
-    }
     return {
       isLive: false,
-      source: 'MOCK_DATA',
-      items: filtered,
-      categories: [
-        { id: 'all', title: 'All' },
-        { id: 'general', title: 'General Announcement' },
-        { id: 'academic', title: 'Academic / Examination' },
-      ],
+      source: 'API_ERROR',
+      items: [],
+      categories: [],
     };
   }
 }

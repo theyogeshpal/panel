@@ -29,6 +29,16 @@
       "expo-router",
       "expo-splash-screen",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "ad95cba5-62f1-43ab-b9c7-1ab0e5f64fa9"
+      }
+    }
   }
 }

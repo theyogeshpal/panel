@@ -2652,6 +2652,7 @@ class OrganizationApiController extends Controller
                         'designations.designation_name',
                         'grievance_categories.name as grievance_category_name'
                     )
+                    ->distinct()
                     ->orderBy('grievance_committee_members.id');
 
                 $dbItems = $query->get();
@@ -2871,6 +2872,7 @@ class OrganizationApiController extends Controller
                         'locations.city as location_city',
                         'countries.name as country_name'
                     )
+                    ->distinct()
                     ->orderBy('colleges.id', 'ASC')
                     ->get();
 

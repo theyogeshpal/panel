@@ -1,4 +1,4 @@
-import api from './api';
+﻿import api from './api';
 import { AUTHORITY_MOCKS } from '../constants/mockData';
 
 const BASE_URL = '/authority';
@@ -14,7 +14,7 @@ export const authorityService = {
     } catch (e) {
       // Fallback to mock
     }
-    return { isLive: false, data: AUTHORITY_MOCKS.awardAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveAwardAuthority: async (designationIds) => {
@@ -49,7 +49,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.signatoryIdCard };
+    return { isLive: false, data: [] };
   },
 
   saveSignatoryIdCard: async (data) => {
@@ -70,7 +70,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.collegeHeads };
+    return { isLive: false, data: [] };
   },
 
   saveCollegeHead: async (data) => {
@@ -105,7 +105,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.casIqacAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveCasIqacAuthority: async (designationIds) => {
@@ -126,7 +126,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.departmentHeads };
+    return { isLive: false, data: [] };
   },
 
   saveDepartmentHead: async (data) => {
@@ -161,7 +161,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.gpfWithdrawAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveGpfWithdrawAuthority: async (data) => {
@@ -196,7 +196,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.incrementOfferAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveIncrementOfferAuthority: async (data) => {
@@ -231,7 +231,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.meta };
+    return { isLive: false, data: [] };
   },
 
   // 8. Logistic Complaint / Demand Authority
@@ -242,7 +242,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.logisticComplaintAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveLogisticComplaintAuthority: async (data) => {
@@ -273,7 +273,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.leaveApprovalAuthorityOverview };
+    return { isLive: false, data: [] };
   },
 
   getLeaveTierAuthority: async (tier) => {
@@ -284,7 +284,7 @@ export const authorityService = {
       }
     } catch (e) {}
     const t = tier.toLowerCase();
-    return { isLive: false, data: AUTHORITY_MOCKS.leaveTierAuthority[t] || [] };
+    return { isLive: false, data: [] };
   },
 
   saveLeaveTierAuthority: async (tier, data) => {
@@ -315,7 +315,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.resignationApprovalAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveResignationApprovalAuthority: async (data) => {
@@ -346,7 +346,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.traningAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveTraningAuthority: async (designationIds) => {
@@ -367,7 +367,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.transportHeadAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveTransportHeadAuthority: async (designationIds) => {
@@ -388,7 +388,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.vehicleIndentAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveVehicleIndentAuthority: async (designationIds) => {
@@ -409,7 +409,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.attestationFormAuthority };
+    return { isLive: false, data: [] };
   },
 
   getAttestationSchedules: async () => {
@@ -419,7 +419,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.attestationFormAuthority.schedules };
+    return { isLive: false, data: [] };
   },
 
   saveAttestationSchedule: async (data) => {
@@ -463,7 +463,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.attestationFormAuthority.approvalAuthority };
+    return { isLive: false, data: [] };
   },
 
   saveAttestationApprovalAuthority: async (data) => {
@@ -484,7 +484,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.performanceAssessmentAuthority };
+    return { isLive: false, data: [] };
   },
 
   getPerformanceAssessmentSchedules: async () => {
@@ -494,7 +494,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.performanceAssessmentAuthority.schedules };
+    return { isLive: false, data: [] };
   },
 
   savePerformanceAssessmentSchedule: async (data) => {
@@ -563,7 +563,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.annualCharacterReportAuthority };
+    return { isLive: false, data: [] };
   },
 
   getAnnualCharacterReportSchedules: async () => {
@@ -573,7 +573,7 @@ export const authorityService = {
         return { isLive: true, data: res.data.data };
       }
     } catch (e) {}
-    return { isLive: false, data: AUTHORITY_MOCKS.annualCharacterReportAuthority.schedules };
+    return { isLive: false, data: [] };
   },
 
   saveAnnualCharacterReportSchedule: async (data) => {
@@ -634,3 +634,4 @@ export const authorityService = {
     return { isLive: false, message: `${type.toUpperCase()} Authority configured successfully (Local).` };
   },
 };
+
