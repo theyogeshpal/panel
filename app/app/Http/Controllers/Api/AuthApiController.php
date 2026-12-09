@@ -266,16 +266,16 @@ class AuthApiController extends Controller
     /**
      * Issue JWT token and user payload after authentication
      */
-    private function issueAuthResponse(User $user, Request $request)
+    private function issueAuthResponse($user, Request $request)
     {
         $roleId = (int) $user->role_users_id;
 
         // Update login metadata
         try {
-            $user->timestamps = false;
-            $user->last_login_date = Carbon::now()->toDateTimeString();
-            $user->last_login_ip = $request->ip();
-            $user->save();
+            DB::table('users')->where('id', $user->id)->update([
+                'last_login_date' => Carbon::now()->toDateTimeString(),
+                'last_login_ip' => $request->ip(),
+            ]);
         } catch (\Exception $e) {
             // Silently continue if last_login update fails
         }

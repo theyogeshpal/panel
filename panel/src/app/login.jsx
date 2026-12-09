@@ -396,40 +396,6 @@ export default function LoginScreen() {
                       )}
                     </LinearGradient>
                   </TouchableOpacity>
-
-                  {/* Dummy Credentials Quick Pill */}
-                  <TouchableOpacity
-                    style={styles.dummyPill}
-                    onPress={() => {
-                      setUsername('admin');
-                      setPassword('Uuhf@2026');
-                      setCaptchaInput(captchaCode);
-                      setErrorMessage('');
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Feather name="key" size={13} color="#4F46E5" />
-                    <Text style={styles.dummyPillText}>
-                      Dummy Admin: <Text style={{ fontWeight: '800', color: '#312E81' }}>admin / Uuhf@2026</Text> (Tap to fill)
-                    </Text>
-                  </TouchableOpacity>
-
-                  {/* Dummy Employee Credentials Quick Pill */}
-                  <TouchableOpacity
-                    style={[styles.dummyPill, { marginTop: 8, backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' }]}
-                    onPress={() => {
-                      setUsername('employee');
-                      setPassword('Emp@2026');
-                      setCaptchaInput(captchaCode);
-                      setErrorMessage('');
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Feather name="user" size={13} color="#059669" />
-                    <Text style={[styles.dummyPillText, { color: '#065F46' }]}>
-                      Dummy Employee: <Text style={{ fontWeight: '800', color: '#047857' }}>employee / Emp@2026</Text> (OTP: 123456)
-                    </Text>
-                  </TouchableOpacity>
                 </>
               ) : (
                 <>
@@ -455,40 +421,6 @@ export default function LoginScreen() {
                         <Text style={styles.loginButtonText}>Login Account</Text>
                       )}
                     </LinearGradient>
-                  </TouchableOpacity>
-
-                  {/* Dummy Credentials Quick Pill */}
-                  <TouchableOpacity
-                    style={styles.dummyPill}
-                    onPress={() => {
-                      setUsername('admin');
-                      setPassword('Uuhf@2026');
-                      setCaptchaInput(captchaCode);
-                      setErrorMessage('');
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Feather name="key" size={13} color="#4F46E5" />
-                    <Text style={styles.dummyPillText}>
-                      Dummy Admin: <Text style={{ fontWeight: '800', color: '#312E81' }}>admin / Uuhf@2026</Text> (Tap to fill)
-                    </Text>
-                  </TouchableOpacity>
-
-                  {/* Dummy Employee Credentials Quick Pill */}
-                  <TouchableOpacity
-                    style={[styles.dummyPill, { marginTop: 8, backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' }]}
-                    onPress={() => {
-                      setUsername('employee');
-                      setPassword('Emp@2026');
-                      setCaptchaInput(captchaCode);
-                      setErrorMessage('');
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Feather name="user" size={13} color="#059669" />
-                    <Text style={[styles.dummyPillText, { color: '#065F46' }]}>
-                      Dummy Employee: <Text style={{ fontWeight: '800', color: '#047857' }}>employee / Emp@2026</Text> (OTP: 123456)
-                    </Text>
                   </TouchableOpacity>
                 </>
               )}
